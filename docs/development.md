@@ -32,11 +32,11 @@ Deployment is owned by `.github/workflows/deploy.yml` in this repository.
 
 | Environment | Deploy tag | Bucket | Domain |
 |---|---|---|---|
-| Test | `vX.Y.Z-test` | `mrcall-dashboard-test` | `dashboard-test.mrcall.ai` |
-| Beta | `vX.Y.Z-beta` | `mrcall-dashboard-beta` | `dashboard-beta.mrcall.ai` |
-| Production | `vX.Y.Z-production` | `mrcall-dashboard` | `dashboard.mrcall.ai` |
+| Test | `X.Y.Z-test` | `mrcall-dashboard-test` | `dashboard-test.mrcall.ai` |
+| Beta | `X.Y.Z-beta` | `mrcall-dashboard-beta` | `dashboard-beta.mrcall.ai` |
+| Production | `X.Y.Z-production` | `mrcall-dashboard` | `dashboard.mrcall.ai` |
 
-A bare `vX.Y.Z` tag marks a release and triggers no deployment. Promotion uses environment tags on the same commit. Branches use numbered names such as `v2.0`; there are no `test-env`, `beta-env`, or `production-env` branches.
+A bare `X.Y.Z` tag marks a release and triggers no deployment. Tags carry no `v` prefix from line `2.3` on; the `v`-prefixed tags up to `v2.2.59` are the retired generation, kept as history. Promotion uses environment tags on the same commit. Branches use numbered names such as `2.3`, the first two numbers of every tag cut on them; there are no `test-env`, `beta-env`, or `production-env` branches.
 
 The workflow selects its GitHub environment from the tag suffix, writes `.env.<mode>` from that environment's `ENV_FILE`, builds, gzips every `.js` and `.css` in place (`scripts/precompress.sh`: neither the bucket nor the edge negotiates encodings), and uploads with `scripts/deploy-assets.sh` to Scaleway Object Storage in `fr-par`. One deploy at a time per environment (the concurrency group is the environment, not the tag). Each GitHub environment supplies its own `SCW_ACCESS_KEY` and `SCW_SECRET_KEY`, in GitHub secrets, and `ASSET_CACHE_CONTROL`, a variable. Every `VUE_APP_*` value is public build configuration, never a place for private secrets.
 

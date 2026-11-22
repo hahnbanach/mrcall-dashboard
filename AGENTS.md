@@ -81,7 +81,7 @@ This repository is public: never commit credentials or enough detail to locate a
 
 ## Project operating rules
 
-- Use numbered branches such as `v2.0`, with no descriptive prefixes. Release tags use `v<major>.<minor>.<patch>`; deployment tags add `-test`, `-beta`, or `-production`. There are no environment branches. Release and deployment require separate authorization.
+- Use numbered branches such as `2.3`, with no descriptive prefixes and no `v`. Release tags use `<major>.<minor>.<patch>`, whose first two numbers name the branch they are cut on; deployment tags add `-test`, `-beta`, or `-production`. There are no environment branches. Release and deployment require separate authorization.
 - Register new PrimeVue components globally in `src/main.js`. Translate every new user-facing string in all 12 locale files. Preserve business variable defaults unless mandatory and empty. Keep environment-specific values in `.env.*` files. Follow the dependency boundaries in docs/system-rules.md.
 - For cross-repository API or variable-schema changes, check the matching backend repository before merging. StarChat owns business configuration; mrcall-agent owns AI chat, training, and apply-changes. Cross-project documentation belongs in `~/hb/docs/`.
 - Shared project knowledge belongs in repository documentation, not private client memory. Propose project/reference memory changes rather than silently saving them. Personal working-style notes may use client memory; verify remembered facts against current docs and code before quoting them.

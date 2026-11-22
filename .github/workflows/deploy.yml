@@ -3,11 +3,11 @@
 # A tag names both the release and where it goes, so the same commit can be sent
 # to one environment and later to the next without merging anything:
 #
-#   v2.0.24-test       -> mrcall-dashboard-test
-#   v2.0.24-beta       -> mrcall-dashboard-beta
-#   v2.0.24-production -> mrcall-dashboard
+#   2.3.0-test       -> mrcall-dashboard-test
+#   2.3.0-beta       -> mrcall-dashboard-beta
+#   2.3.0-production -> mrcall-dashboard
 #
-# A bare v2.0.24 marks a release and deploys nothing, by design: it never matches
+# A bare 2.3.0 marks a release and deploys nothing, by design: it never matches
 # the trigger below, so no run is started at all.
 #
 # Secrets live on the environments, not on the repository, so a run only ever has
@@ -30,9 +30,9 @@ name: deploy
 on:
   push:
     tags:
-      - 'v*-test'
-      - 'v*-beta'
-      - 'v*-production'
+      - '[0-9]*-test'
+      - '[0-9]*-beta'
+      - '[0-9]*-production'
   workflow_dispatch: {}
 
 permissions:
@@ -66,12 +66,12 @@ jobs:
         run: |
           ref="${GITHUB_REF_NAME}"
           case "$ref" in
-            v*-test)       mode=test;       bucket=mrcall-dashboard-test ;;
-            v*-beta)       mode=beta;       bucket=mrcall-dashboard-beta ;;
-            v*-production) mode=production; bucket=mrcall-dashboard ;;
+            [0-9]*-test)       mode=test;       bucket=mrcall-dashboard-test ;;
+            [0-9]*-beta)       mode=beta;       bucket=mrcall-dashboard-beta ;;
+            [0-9]*-production) mode=production; bucket=mrcall-dashboard ;;
             *) echo "not a deploy tag: $ref" >&2; exit 1 ;;
           esac
-          version="${ref#v}"
+          version="$ref"
           version="${version%-test}"; version="${version%-beta}"; version="${version%-production}"
           if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
             echo "unexpected version '$version' from tag '$ref'" >&2; exit 1
