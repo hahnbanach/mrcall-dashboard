@@ -1,5 +1,5 @@
 ---
-status: active
+status: completed
 created: 2026-11-30
 brief: ../briefs/2026-11-30-close-dashboard-tracking.md
 ---

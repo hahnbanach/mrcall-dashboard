@@ -1,6 +1,6 @@
 ---
-doc_baseline_commit: 59a798bd92372ad593f989245588cc09790eb94f
-doc_baseline_date: 2026-10-26
+doc_baseline_commit: f97c3daa1cb995e5fffa5d7dfe4e9a56d9bc71c5
+doc_baseline_date: 2026-11-30
 ---
 
 # Active Context
