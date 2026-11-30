@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, onMounted, computed } from 'vue';
+import { ref, watch, onMounted, computed, nextTick } from 'vue';
 import { useI18n } from "vue-i18n";
 import { useStore } from "vuex";
 import agentSkillsUtils from "@/utils/AgentSkills";
@@ -14,7 +14,8 @@ const store = useStore();
 const props = defineProps({
   modelValue: { type: [String, Object], default: '{}' },
   businessId: { type: String, default: '' },
-  disabled: { type: Boolean, default: false }
+  disabled: { type: Boolean, default: false },
+  focusTarget: { type: Object, default: null }
 });
 const emit = defineEmits(['update:modelValue']);
 
@@ -46,6 +47,8 @@ onMounted(async () => {
     availableSkills.value = await agentSkillsUtils.getAvailableSkills(user, props.businessId);
   }
   loading.value = false;
+  await checkOAuthStatus();
+  await focusSavedTarget();
 });
 
 const phaseInfo = computed(() => ({
@@ -179,7 +182,7 @@ function skillDescription(entry) {
 
 function getNonOauthFields(entry, phase) {
   return getFields(entry).filter(f =>
-    f.type !== 'oauth' && isFieldVisibleInPhase(f, phase) && isFieldVisibleHere(entry, f));
+    f.type !== 'oauth' && f.widget !== 'oauth' && isFieldVisibleInPhase(f, phase) && isFieldVisibleHere(entry, f));
 }
 
 /**
@@ -323,93 +326,119 @@ function getTupleSelection(field) {
   return [];
 }
 
-function getOauthFields(entry) {
-  return getFields(entry).filter(f => f.type === 'oauth');
+function getOauthFields(entry, phase) {
+  return getFields(entry).filter(field => (field.type === 'oauth' || field.widget === 'oauth') &&
+    isFieldVisibleInPhase(field, phase) && isFieldVisibleHere(entry, field));
 }
 
-// OAuth connection status (checked per provider)
 const oauthStatus = ref({});
+const savedConfig = ref(null);
+const oauthBusy = ref(false);
+
+function oauthKey(field, entry, phase) {
+  return JSON.stringify([phase, entry.instanceId, field.key]);
+}
+
+function supportedOAuth(field) {
+  if (field.provider !== 'google_calendar' || field.key !== 'SKILL_CALENDAR_AUTH') return false;
+  try {
+    return assertScopesAllowed(field.scopes || [], 'skill-calendar').split(' ').includes('https://www.googleapis.com/auth/calendar');
+  } catch { return false; }
+}
+
+function savedEntry(entry, phase) {
+  return savedConfig.value?.[phase]?.find(item => item.instanceId === entry.instanceId && item.skill === entry.skill);
+}
+
+function oauthGrant(field, entry, phase) {
+  const saved = savedEntry(entry, phase);
+  if (!saved) return null;
+  const value = saved.params?.[field.key];
+  return value === undefined ? '' : typeof value === 'string' ? value : null;
+}
+
+function oauthAvailability(field, entry, phase) {
+  if (!supportedOAuth(field)) return 'unsupported';
+  return oauthStatus.value[oauthKey(field, entry, phase)] || 'unknown';
+}
 
 async function checkOAuthStatus() {
-  // Check if user has an active OAuth connection for this provider
   const user = store.state.user;
-  if (!user) return;
+  if (!user || oauthBusy.value) return;
+  oauthBusy.value = true;
+  oauthStatus.value = {};
   try {
-    const headers = { "Content-type": "application/json; charset=UTF-8", "auth": user.accessToken };
-    const url = process.env.VUE_APP_STARCHAT_URL + "/mrcall/v1/mrcall0/oauth/providers";
-    const response = await (await import('axios')).default.get(url, { headers });
-    const providers = response.data || [];
-    for (const p of providers) {
-      oauthStatus.value[p.provider] = { connected: true, accountId: p.providerAccountId };
+    savedConfig.value = await agentSkillsUtils.getSavedConfiguration(user, props.businessId);
+    for (const phase of PHASES) {
+      for (const entry of config.value[phase] || []) {
+        for (const field of getOauthFields(entry, phase)) {
+          if (!supportedOAuth(field) || !savedEntry(entry, phase) || typeof oauthGrant(field, entry, phase) !== 'string') continue;
+          try {
+            oauthStatus.value[oauthKey(field, entry, phase)] = await agentSkillsUtils.getCalendarAvailability(
+              user, props.businessId, oauthGrant(field, entry, phase));
+          } catch {
+            oauthStatus.value[oauthKey(field, entry, phase)] = 'unknown';
+          }
+        }
+      }
     }
-  } catch (e) {
-    console.debug("OAuth status check failed:", e);
+  } catch {
+    savedConfig.value = null;
+  } finally {
+    oauthBusy.value = false;
   }
 }
 
-function isOAuthConnected(field) {
-  const status = oauthStatus.value[field.provider];
-  return status && status.connected;
-}
-
-async function handleOAuthDisconnect(field) {
+async function handleOAuthConnect(field, entry, phase) {
+  if (props.disabled || oauthBusy.value || !supportedOAuth(field)) return;
+  oauthBusy.value = true;
   try {
     const user = store.state.user;
-    if (!user) return;
-    const headers = { "Content-type": "application/json; charset=UTF-8", "auth": user.accessToken };
-    const url = process.env.VUE_APP_STARCHAT_URL + `/mrcall/v1/mrcall0/oauth/providers/${field.provider}`;
-    await (await import('axios')).default.delete(url, { headers });
-    delete oauthStatus.value[field.provider];
-  } catch (error) {
-    console.error('OAuth disconnect error:', error);
-  }
-}
-
-async function handleOAuthConnect(field) {
-  try {
-    localStorage.setItem('oauthProvider', field.provider);
-    // Save current page URL so callback can redirect back here
-    localStorage.setItem('oauthReturnUrl', window.location.pathname + window.location.search);
-    const { state, codeChallenge } = await GoogleAuthFlow.begin()
-
-    // The scope list arrives from the backend skill catalog, so this is the one
-    // authorization in the app whose scopes are not written here. Checking it
-    // against the client's registered set keeps a catalog edit from putting an
-    // unregistered scope in front of a customer, where it surfaces as Google's
-    // unverified-app screen and leaves no trace on our side.
-    const scopes = assertScopesAllowed(field.scopes || [], `skill:${field.provider}`);
-
+    if (!user || !entry.instanceId) throw new Error('saved_instance_required');
+    const scopes = assertScopesAllowed(field.scopes || [], 'skill-calendar');
+    savedConfig.value = await agentSkillsUtils.getSavedConfiguration(user, props.businessId);
+    const saved = savedEntry(entry, phase);
+    if (!saved || (getFieldValue(entry, field.key) || '') !== (saved.params?.[field.key] || '')) {
+      throw new Error('saved_grant_required');
+    }
+    const grantName = oauthGrant(field, entry, phase);
+    if (typeof grantName !== 'string') throw new Error('invalid_saved_grant');
+    const returnQuery = new URLSearchParams({ id: props.businessId, skillPhase: phase, skillInstance: entry.instanceId });
+    const { state, codeChallenge } = await GoogleAuthFlow.begin({
+      provider: field.provider, businessId: props.businessId, grantName, phase,
+      instanceId: entry.instanceId, ownerUid: user.uid,
+      returnUrl: '/businessconfiguration?' + returnQuery, scopes: scopes.split(' ')
+    });
     const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     authUrl.searchParams.set('client_id', process.env.VUE_APP_GOOGLE_CLIENT_ID);
     authUrl.searchParams.set('redirect_uri', process.env.VUE_APP_GOOGLE_REDIRECT_URI);
     authUrl.searchParams.set('response_type', 'code');
     authUrl.searchParams.set('scope', scopes);
-    // Kept, unlike on the sign-in: these credentials are renewed server-side.
     authUrl.searchParams.set('access_type', 'offline');
     authUrl.searchParams.set('prompt', 'consent');
-    authUrl.searchParams.set('state', state)
+    authUrl.searchParams.set('state', state);
     authUrl.searchParams.set('code_challenge', codeChallenge);
     authUrl.searchParams.set('code_challenge_method', 'S256');
-
     window.location.href = authUrl.toString();
-  } catch (error) {
-    console.error('OAuth connection error:', error);
-    // Without this the button just does nothing, which reads as a broken page
-    // rather than a misconfigured integration.
-    localStorage.removeItem('oauthProvider');
-    localStorage.removeItem('oauthReturnUrl');
-    toast.add({
-      severity: 'error',
-      summary: t('widgets.agentSkills.oauthScopeUnavailable'),
-      detail: error.message,
-      life: 8000
-    });
+  } catch {
+    toast.add({ severity: 'error', summary: t('widgets.agentSkills.handoff.unavailable'),
+      detail: t('widgets.agentSkills.handoff.saveFirst'), life: 8000 });
+  } finally {
+    oauthBusy.value = false;
   }
 }
 
-onMounted(async () => {
-  checkOAuthStatus();
-});
+async function focusSavedTarget() {
+  const target = props.focusTarget;
+  if (!target || !PHASES.includes(target.phase)) return;
+  expandedPhases.value[target.phase] = true;
+  await nextTick();
+  const cards = document.querySelectorAll('.agent-skills-configurator [data-skill-instance]');
+  [...cards].find(card => card.dataset.skillInstance === target.instanceId && card.dataset.skillPhase === target.phase)
+    ?.scrollIntoView({ block: 'center' });
+}
+
+watch(() => props.focusTarget, focusSavedTarget, { deep: true });
 </script>
 
 <template>
@@ -454,7 +483,8 @@ onMounted(async () => {
           <!-- Configured skill instances -->
           <div v-if="getPhaseEntries(phase).length > 0" class="entries-list">
             <div v-for="(entry, idx) in getPhaseEntries(phase)" :key="idx"
-                 :class="['entry-card', { 'entry-orphaned': isOrphanedEntry(entry) }]">
+                 :class="['entry-card', { 'entry-orphaned': isOrphanedEntry(entry), 'entry-focused': focusTarget?.phase === phase && focusTarget?.instanceId === entry.instanceId }]"
+                 :data-skill-instance="entry.instanceId" :data-skill-phase="phase">
               <!-- Entry header -->
               <div class="entry-header">
                 <div class="entry-info">
@@ -469,30 +499,19 @@ onMounted(async () => {
                         :title="t('widgets.agentSkills.removeSkill')" />
               </div>
 
-              <!-- OAuth fields -->
-              <div v-if="getOauthFields(entry).length > 0" class="entry-oauth">
-                <div v-for="field in getOauthFields(entry)" :key="field.key" class="oauth-field">
-                  <div class="oauth-status">
-                    <i :class="isOAuthConnected(field) ? 'pi pi-check-circle' : 'pi pi-exclamation-circle'"
-                       :style="{ color: isOAuthConnected(field) ? '#22c55e' : '#f59e0b' }"></i>
-                    <span class="oauth-label">{{ getFieldLabel(field) }}</span>
-                    <Tag v-if="isOAuthConnected(field)"
-                         :value="t('widgets.agentSkills.oauthConnected')"
-                         severity="success" class="oauth-badge" />
-                  </div>
+              <div v-if="getOauthFields(entry, phase).length > 0" class="entry-oauth">
+                <div v-for="field in getOauthFields(entry, phase)" :key="field.key" class="oauth-field">
+                  <span class="oauth-label">{{ getFieldLabel(field) }}</span>
+                  <p class="oauth-availability">{{ t(`widgets.agentSkills.handoff.${oauthAvailability(field, entry, phase)}`) }}</p>
+                  <small v-if="oauthGrant(field, entry, phase) !== null">{{ oauthGrant(field, entry, phase) === '' ? t('widgets.agentSkills.handoff.shared') : t('widgets.agentSkills.handoff.named', { grant: oauthGrant(field, entry, phase) }) }}</small>
                   <div class="oauth-actions">
-                    <Button v-if="!isOAuthConnected(field)"
-                            :label="t('widgets.agentSkills.oauthConnect')"
-                            icon="pi pi-external-link"
-                            severity="warning" outlined size="small"
-                            @click="handleOAuthConnect(field)"
-                            :disabled="disabled" />
-                    <Button v-else
-                            :label="t('widgets.agentSkills.oauthDisconnect')"
-                            icon="pi pi-times"
-                            severity="danger" text size="small"
-                            @click="handleOAuthDisconnect(field)"
-                            :disabled="disabled" />
+                    <Button :label="t('widgets.agentSkills.oauthConnect')" icon="pi pi-external-link"
+                            outlined size="small" class="skill-oauth-connect"
+                            @click="handleOAuthConnect(field, entry, phase)"
+                            :disabled="disabled || oauthBusy || !supportedOAuth(field) || oauthGrant(field, entry, phase) === null" />
+                    <Button :label="t('widgets.agentSkills.handoff.refresh')" icon="pi pi-refresh"
+                            text size="small" :disabled="oauthBusy || !supportedOAuth(field)"
+                            @click="checkOAuthStatus" />
                   </div>
                   <small v-if="getFieldHint(field)" class="config-hint">{{ getFieldHint(field) }}</small>
                 </div>
@@ -885,6 +904,9 @@ onMounted(async () => {
 .json-editor-field {
   min-height: 120px;
 }
+
+.entry-focused { outline: 2px solid var(--primary-color); }
+.oauth-availability { margin: 0; font-size: 0.85rem; overflow-wrap: anywhere; }
 
 .entry-orphaned {
   border-color: #f59e0b;
