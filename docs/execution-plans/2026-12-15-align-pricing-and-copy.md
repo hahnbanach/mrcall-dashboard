@@ -1,5 +1,5 @@
 ---
-status: active
+status: completed
 owner: Platform Lead (Hahn Banach)
 brief: ../briefs/2026-12-15-align-pricing-and-copy.md
 created: 2026-12-15
@@ -44,7 +44,7 @@ Across `da-DK`, `de-DE`, `el-GR`, `en-US`, `es-ES`, `et-EE`, `fi-FI`, `fr-FR`, `
 
 ### D2. Verification & Build Gates
 
-1. Run Python verification script checking all 12 locales: valid JSON, identical key shape, `{factor}` in `mrcallCredits.tooltip`, `{amount}` in `mrcallCredits.debtNotice`, zero `"MrCall Desktop"`, zero `"no credit card"` / `"nessuna carta"` in `signup.benefit1`, updated credit allowances (`2,500`/`2.500`, `5,500`/`5.500`, `17,000`/`17.000`).
+1. Run Python verification script checking all 12 locales: valid JSON, preserved key structure relative to `HEAD` per locale, `{factor}` in `mrcallCredits.tooltip`, `{amount}` in `mrcallCredits.debtNotice`, zero `"MrCall Desktop"`, zero `"no credit card"` / `"nessuna carta"` in `signup.benefit1`, updated credit allowances (`2,500`/`5,500`/`17,000` localized with native thousands separators and `~100`/`~220`/`~680` min).
 2. Run `npx vitest run` (all unit specs green) and `npm run i18n:report`.
 3. Run `NODE_ENV=production BABEL_ENV=production ./node_modules/.bin/vue-cli-service build --mode production --dest dist` and assert zero `"MrCall Desktop"` occurrences in `dist/js/`.
 4. Commit `src/i18n/locales/*.json` explicitly on `v2.2`.
@@ -53,7 +53,7 @@ Across `da-DK`, `de-DE`, `el-GR`, `en-US`, `es-ES`, `et-EE`, `fi-FI`, `fr-FR`, `
 
 1. Push `v2.2`, tag `v2.2.60-test`, watch GitHub Actions workflow, verify `https://dashboard-test.mrcall.ai` bundle via `curl`.
 2. Tag `v2.2.60-beta` and `v2.2.60-production`, watch GitHub Actions workflows, verify `https://dashboard.mrcall.ai` bundle via `curl`.
-3. Sync the managed `<!-- mrcall-ai-kit:delivery:start --> ... <!-- mrcall-ai-kit:delivery:end -->` block in `AGENTS.md` to the canonical template (leaving dashboard rules untouched), reconcile `docs/active-context.md`, `docs/README.md`, `docs/integration/zylch-integration.md` (line 258 `MrCall Desktop` mention), and this plan (`status: completed`); run full `doc-check.py --completion` closure (`init` -> `startup` -> prior `result` -> `impact` -> `reconciliation` -> `focused` -> `mechanical` -> `snapshot` -> fresh `doc-critic` -> `check --phase pre-review` -> separate fresh `final-review` -> `check` -> `finalize`), commit & push `origin v2.2`, then remove the worktree cleanly.
+3. Sync the managed `<!-- mrcall-ai-kit:delivery:start --> ... <!-- mrcall-ai-kit:delivery:end -->` block in `AGENTS.md` to the canonical template (leaving dashboard rules untouched), reconcile `docs/active-context.md`, `docs/README.md`, `docs/integration/zylch-integration.md` (earlier line 258 `MrCall Desktop` mention, reconciled at lines 255–257), and this plan (`status: completed`); run full `doc-check.py --completion` closure (`init` -> `startup` -> prior `result` -> `impact` -> `reconciliation` -> `focused` -> `mechanical` -> `snapshot` -> fresh `doc-critic` -> `check --phase pre-review` -> separate fresh `final-review` -> `check` -> `finalize`), commit & push `origin v2.2`, then remove the worktree cleanly.
 
 ## Rollback
 

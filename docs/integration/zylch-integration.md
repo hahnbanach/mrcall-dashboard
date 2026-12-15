@@ -254,11 +254,4 @@ See [architecture](../ARCHITECTURE.md#per-business-credits-tile-businessesvue).
 
 ## Cross-project billing contract requiring verification
 
-The adopted project guidance describes `CALLCREDIT` as a shared pool for phone
-calls, configurator chat and MrCall Desktop, with topups named `call50_euros`,
-`call300_euros`, and `call600_euros` under resource category `CALLCREDIT`.
-Those backend product names and cross-client charging semantics are not
-established by the current dashboard source. Preserve them as an unverified
-cross-project contract and check StarChat and mrcall-agent before relying on
-them. The dashboard's `/plan` route is implemented; its presence alone does not
-verify that product catalogue.
+Dashboard plan cards and `mrcallCredits.tooltip` (`v2.2.60`) describe phone call credit consumption only and do not include or reference `MrCall Desktop` or configurator chat tokens. Older cross-project guidance still describes `CALLCREDIT` as a shared pool with topups named `call50_euros`, `call300_euros`, and `call600_euros` under resource category `CALLCREDIT`. Those backend product names and cross-client charging semantics are not established by the current dashboard source. Preserve them as an unverified cross-project contract and check StarChat and mrcall-agent before relying on them. The dashboard's `/plan` route is implemented; its presence alone does not verify that product catalogue.

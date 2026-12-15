@@ -78,6 +78,10 @@ count opens are read by `src/utils/Classifications.js`, against StarChat's brief
   runtime first (`axios` 1.21.0, unused packages removed), then the development tools (`vite`, `webpack`, `vitest` 4);
   the residual advisories recorded.
 
+- [Pricing plans, credits and trial copy alignment](briefs/2026-12-15-align-pricing-and-copy.md) —
+  [plan](execution-plans/2026-12-15-align-pricing-and-copy.md): 12-locale alignment to website positioning (`2,500 / 5,500 / 17,000`
+  credits, chat Before / After setup in Essential, `(on request)` qualifiers, two-step trial signup copy, `MrCall Desktop` removed from plan cards and tooltip).
+
 ## Quick context
 
 - **Stack**: Vue 3, PrimeVue 4, Vuex, Firebase Auth, Axios, vue-i18n (12 locales)

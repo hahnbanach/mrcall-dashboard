@@ -1,6 +1,6 @@
 ---
-doc_baseline_commit: d09c2a074c0f3b69e3ddef7ef09b3707b74cf2ee
-doc_baseline_date: 2026-11-10
+doc_baseline_commit: 948cd258429f2e1b995c0bdb836ae71b5c39b916
+doc_baseline_date: 2026-12-15
 ---
 
 # Active Context
@@ -11,11 +11,18 @@ Scope: Current dashboard operating state, unresolved verification limits, and im
 
 ## State now
 
-Production, beta and test serve `v2.2.59` (`d09c2a0`, test, beta and production 2026-11-10), with StarChat 9.34.132
-behind production since 2026-11-10 (from StarChat's session), which accepts corrections of a call's checks. Beyond the
+Production, beta and test serve `v2.2.60` (`948cd25`, test, beta and production 2026-12-15), with StarChat 9.34.132
+behind production since 2026-11-10 (from StarChat's session), which accepts corrections of a call's checks. `v2.2.60`
+aligns all 12 `src/i18n/locales/*.json` files with live website positioning
+([brief](briefs/2026-12-15-align-pricing-and-copy.md), [plan](execution-plans/2026-12-15-align-pricing-and-copy.md)): plan credits
+`2,500 / 5,500 / 17,000` (`~100 / ~220 / ~680 min`, `~50 / ~110 / ~340` calls), Essential chat setup with Before / After
+preview and browser test, localized `(on request)` / `(su richiesta)` qualifiers on external call transfer (Starter) and
+external CRM/website read/write + 2h consulting (Professional), `Up to 50 / 50–150 / 150+` call-volume options, two-step
+trial signup wording (`free browser test without card + 7-day phone trial when choosing a plan`), and zero `MrCall Desktop`
+mentions on plan cards or `mrcallCredits.tooltip`. Beyond the
 classification feedback, the analytics UX rework, the `redirected` outcome, the dashboard load work, the billing data
 chip and the call id (each with its brief and plan routed in [the index](README.md)), the `v2.2` line holds the card's
-credit decided on net alone, one readable amber for warning pills and `vue-i18n` 11.4.14, and since `v2.2.56` to
+credit decided on net alone, one readable amber for warning pills and `vue-i18n` 11.4.14, and from `v2.2.56` to
 `v2.2.59`:
 - the runtime dependencies: `axios` 1.21.0 pinned, `google-auth-library` and `node-fetch` removed; the published vendor
   chunk of all three environments carries `axios` 1.21.0;
