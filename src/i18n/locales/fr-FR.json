@@ -3027,10 +3027,10 @@
               "title": "Configuration rapide et conversation naturelle",
               "items": [
                 {
-                  "value": "200 minutes d'IA de base (environ 100 appels)"
+                  "value": "2 500 crédits (~100 min) d'IA basique (environ 50 appels)"
                 },
                 {
-                  "value": "Réponse à l'appel modifiable par l'utilisateur"
+                  "value": "Configuration rapide par chat avec aperçu Avant / Après et test vocal dans le navigateur"
                 },
                 {
                   "value": "Demande le nom, l'adresse e-mail"
@@ -3055,9 +3055,6 @@
                 },
                 {
                   "value": "Statistiques et analytiques d'appels"
-                },
-                {
-                  "value": "MrCall Desktop : e-mail, WhatsApp et téléphone depuis votre ordinateur (inclus)"
                 }
               ]
             }
@@ -3077,7 +3074,7 @@
               "includesFrom": "Tout ce qui est dans Essentiel, plus :",
               "items": [
                 {
-                  "value": "250 minutes d'IA avancée (environ 130 appels)"
+                  "value": "5 500 crédits (~220 min) d'IA avancée (environ 110 appels)"
                 },
                 {
                   "value": "Réponse intelligente, basée sur l'historique de l'appelant"
@@ -3104,10 +3101,7 @@
                   "value": "Webhook post-appel : envoi automatique des données vers CRM, outils de gestion ou automatisations"
                 },
                 {
-                  "value": "L'assistant transfère les appels vers des postes internes ou des numéros de téléphone"
-                },
-                {
-                  "value": "MrCall Desktop : e-mail, WhatsApp et téléphone depuis votre ordinateur (inclus)"
+                  "value": "L'assistant transfère les appels vers des postes internes ou des numéros externes (sur demande)"
                 }
               ]
             }
@@ -3127,7 +3121,7 @@
               "includesFrom": "Tout ce qui est dans Starter, plus :",
               "items": [
                 {
-                  "value": "700 minutes d'IA avancée, environ 350 appels"
+                  "value": "17 000 crédits (~680 min) d'IA avancée (environ 340 appels)"
                 },
                 {
                   "value": "Réponse intelligente, basée sur l'historique de l'appelant"
@@ -3139,13 +3133,10 @@
                   "value": "Notifications WhatsApp à l'entreprise incluses dans le plan (résumé, transcription)"
                 },
                 {
-                  "value": "Lecture et écriture de données sur sources externes (site web, CRM, etc.) avec 2 heures de conseil incluses"
+                  "value": "Lecture et écriture de données sur sources externes (site web, CRM, etc.) avec 2 heures de conseil incluses (sur demande)"
                 },
                 {
                   "value": "Personnalisation des informations à extraire (code produit, etc.)"
-                },
-                {
-                  "value": "MrCall Desktop : e-mail, WhatsApp et téléphone depuis votre ordinateur (inclus)"
                 }
               ]
             }
@@ -3172,9 +3163,9 @@
           "toggleLabelCollapse": "Masquer le conseiller de plans",
           "callVolumeTitle": "Combien d'appels attendez-vous par mois ?",
           "callVolumeOptions": {
-            "low": "Jusqu'à 100",
-            "medium": "100–300",
-            "high": "300+"
+            "low": "Jusqu'à 50",
+            "medium": "50–150",
+            "high": "150+"
           },
           "featuresTitle": "De quelles fonctionnalités avez-vous besoin ?",
           "features": {
@@ -3328,7 +3319,7 @@
         "heroHeadline": "Transformez chaque appel",
         "heroAccent": "en opportunité.",
         "heroSubheadline": "Vous êtes une entreprise ou un indépendant ? Choisissez MrCall, un véritable agent numérique IA qui gère de manière autonome les conversations téléphoniques avec vos clients, interagit avec eux dans un langage clair et naturel, et se synchronise avec les outils de gestion de votre entreprise.",
-        "benefit1": "Free 7-day trial, no credit card required",
+        "benefit1": "Test gratuit dans le navigateur sans carte + essai téléphone de 7 jours au choix d'un forfait",
         "benefit2": "Set up in under 5 minutes",
         "benefit3": "Cancel anytime, no commitment",
         "trustBadge": "Trusted by 1,000+ businesses since 2021"
@@ -3666,7 +3657,7 @@
   },
   "mrcallCredits": {
     "title": "Credits remaining",
-    "tooltip": "A phone call burns ~{factor} credits per minute. Configurator chat and MrCall Desktop burn in proportion to tokens consumed.",
+    "tooltip": "Un appel consomme ~{factor} crédits par minute, selon l'utilisation vocale de l'IA.",
     "debtNotice": "Crédit négatif : {amount}. Les appels sont suspendus ; la prochaine recharge le rembourse en premier."
   }
 }

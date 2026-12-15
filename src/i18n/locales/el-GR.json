@@ -3013,10 +3013,10 @@
               "title": "Γρήγορη εγκατάσταση και φυσική συνομιλία",
               "items": [
                 {
-                  "value": "200 λεπτά Βασικής ΤΝ (περίπου 100 κλήσεις)"
+                  "value": "2.500 μονάδες (~100 λεπτά) Βασικής ΤΝ (περίπου 50 κλήσεις)"
                 },
                 {
-                  "value": "Επεξεργάσιμη απάντηση κλήσης από τον χρήστη"
+                  "value": "Γρήγορη ρύθμιση μέσω chat με προεπισκόπηση Πριν / Μετά και φωνητική δοκιμή στον browser"
                 },
                 {
                   "value": "Ζητάει όνομα, διεύθυνση email"
@@ -3041,9 +3041,6 @@
                 },
                 {
                   "value": "Στατιστικά και αναλύσεις κλήσεων"
-                },
-                {
-                  "value": "MrCall Desktop: email, WhatsApp και τηλέφωνο από τον υπολογιστή σας (περιλαμβάνεται)"
                 }
               ]
             }
@@ -3063,7 +3060,7 @@
               "includesFrom": "Όλα από το Essential, επιπλέον:",
               "items": [
                 {
-                  "value": "250 λεπτά Προηγμένης ΤΝ (περίπου 130 κλήσεις)"
+                  "value": "5.500 μονάδες (~220 λεπτά) Προηγμένης ΤΝ (περίπου 110 κλήσεις)"
                 },
                 {
                   "value": "Έξυπνη απάντηση κλήσης, βασισμένη στο ιστορικό καλούντος"
@@ -3090,10 +3087,7 @@
                   "value": "Webhook μετά την κλήση: αυτόματη αποστολή δεδομένων σε CRM, εργαλεία διαχείρισης ή αυτοματισμούς"
                 },
                 {
-                  "value": "Ο βοηθός μεταφέρει κλήσεις σε εσωτερικούς ή αριθμούς τηλεφώνου"
-                },
-                {
-                  "value": "MrCall Desktop: email, WhatsApp και τηλέφωνο από τον υπολογιστή σας (περιλαμβάνεται)"
+                  "value": "Ο βοηθός μεταφέρει κλήσεις σε εσωτερικούς ή εξωτερικούς αριθμούς (κατόπιν αιτήματος)"
                 }
               ]
             }
@@ -3113,7 +3107,7 @@
               "includesFrom": "Όλα από το Starter, επιπλέον:",
               "items": [
                 {
-                  "value": "700 λεπτά Προηγμένης ΤΝ, περίπου 350 κλήσεις"
+                  "value": "17.000 μονάδες (~680 λεπτά) Προηγμένης ΤΝ (περίπου 340 κλήσεις)"
                 },
                 {
                   "value": "Έξυπνη απάντηση κλήσης, βασισμένη στο ιστορικό καλούντος"
@@ -3125,16 +3119,13 @@
                   "value": "Ειδοποιήσεις WhatsApp στην επιχείρηση περιλαμβάνονται στο πλάνο (περίληψη, απομαγνητοφώνηση)"
                 },
                 {
-                  "value": "Ανάγνωση/εγγραφή δεδομένων σε εξωτερικές πηγές (ιστότοπος, CRM κ.λπ.) με 2 ώρες συμβουλευτικής συμπεριλαμβανόμενες"
+                  "value": "Ανάγνωση/εγγραφή δεδομένων σε εξωτερικές πηγές (ιστότοπος, CRM κ.λπ.) με 2 ώρες συμβουλευτικής συμπεριλαμβανόμενες (κατόπιν αιτήματος)"
                 },
                 {
                   "value": "Προσαρμογή πληροφοριών προς εξαγωγή (κωδικός προϊόντος κ.λπ.)"
                 },
                 {
                   "value": "Η τιμή δεν περιλαμβάνει φόρο αν οφείλεται"
-                },
-                {
-                  "value": "MrCall Desktop: email, WhatsApp και τηλέφωνο από τον υπολογιστή σας (περιλαμβάνεται)"
                 }
               ]
             }
@@ -3161,9 +3152,9 @@
           "toggleLabelCollapse": "Απόκρυψη συμβούλου πλάνων",
           "callVolumeTitle": "Πόσες κλήσεις περιμένετε τον μήνα;",
           "callVolumeOptions": {
-            "low": "Έως 100",
-            "medium": "100–300",
-            "high": "300+"
+            "low": "Έως 50",
+            "medium": "50–150",
+            "high": "150+"
           },
           "featuresTitle": "Ποιες λειτουργίες χρειάζεστε;",
           "features": {
@@ -3329,7 +3320,7 @@
         "heroHeadline": "Turn every call",
         "heroAccent": "into opportunity.",
         "heroSubheadline": "Are you a business or a solo professional? Choose MrCall, a true AI digital agent that autonomously handles phone conversations with your customers, interacts with them in clear, natural language, and syncs with your company's business systems.",
-        "benefit1": "Free 7-day trial, no credit card required",
+        "benefit1": "Δωρεάν δοκιμή στον browser χωρίς κάρτα + 7 ημέρες τηλεφωνική δοκιμή με επιλογή πλάνου",
         "benefit2": "Set up in under 5 minutes",
         "benefit3": "Cancel anytime, no commitment",
         "trustBadge": "Trusted by 1,000+ businesses since 2021"
@@ -3667,7 +3658,7 @@
   },
   "mrcallCredits": {
     "title": "Credits remaining",
-    "tooltip": "A phone call burns ~{factor} credits per minute. Configurator chat and MrCall Desktop burn in proportion to tokens consumed.",
+    "tooltip": "Μια τηλεφωνική κλήση καταναλώνει ~{factor} μονάδες ανά λεπτό, ανάλογα με τη χρήση φωνής ΤΝ.",
     "debtNotice": "Αρνητική πίστωση: {amount}. Οι κλήσεις έχουν ανασταλεί· η επόμενη επαναφόρτιση την εξοφλεί πρώτη."
   }
 }

@@ -3030,10 +3030,10 @@
               "title": "Quick setup and natural conversation",
               "items": [
                 {
-                  "value": "200 minutes of Basic AI (approx. 100 calls)"
+                  "value": "2,500 credits (~100 min) of Basic AI (approx. 50 calls)"
                 },
                 {
-                  "value": "User-editable call response"
+                  "value": "Quick chat-based setup with Before / After preview and browser voice test"
                 },
                 {
                   "value": "Asks for name, email address"
@@ -3058,9 +3058,6 @@
                 },
                 {
                   "value": "Call statistics and analytics"
-                },
-                {
-                  "value": "MrCall Desktop: email, WhatsApp, and phone from your computer (included)"
                 }
               ]
             }
@@ -3080,7 +3077,7 @@
               "includesFrom": "Everything in Essential, plus:",
               "items": [
                 {
-                  "value": "250 minutes of Advanced AI (approx. 130 calls)"
+                  "value": "5,500 credits (~220 min) of Advanced AI (approx. 110 calls)"
                 },
                 {
                   "value": "Smart call response, based on caller history"
@@ -3107,10 +3104,7 @@
                   "value": "Post-call webhook: automatic data delivery to CRM, management tools or automations"
                 },
                 {
-                  "value": "The assistant transfers calls to extensions or phone numbers"
-                },
-                {
-                  "value": "MrCall Desktop: email, WhatsApp, and phone from your computer (included)"
+                  "value": "The assistant transfers calls to extensions or phone numbers (on request)"
                 }
               ]
             }
@@ -3130,7 +3124,7 @@
               "includesFrom": "Everything in Starter, plus:",
               "items": [
                 {
-                  "value": "700 minutes of Advanced AI, approx. 350 calls"
+                  "value": "17,000 credits (~680 min) of Advanced AI (approx. 340 calls)"
                 },
                 {
                   "value": "Smart call response, based on caller history"
@@ -3142,16 +3136,13 @@
                   "value": "WhatsApp notifications to the business included in plan (summary, transcription)"
                 },
                 {
-                  "value": "Read/write data on external sources (website, CRM, etc.) with 2 hours of consulting included"
+                  "value": "Read/write data on external sources (website, CRM, etc.) with 2 hours of consulting included (on request)"
                 },
                 {
                   "value": "Customization of information to extract (product code, etc.)"
                 },
                 {
                   "value": "Price does not include tax if due"
-                },
-                {
-                  "value": "MrCall Desktop: email, WhatsApp, and phone from your computer (included)"
                 }
               ]
             }
@@ -3178,9 +3169,9 @@
           "toggleLabelCollapse": "Hide plan advisor",
           "callVolumeTitle": "How many calls do you expect per month?",
           "callVolumeOptions": {
-            "low": "Up to 100",
-            "medium": "100–300",
-            "high": "300+"
+            "low": "Up to 50",
+            "medium": "50–150",
+            "high": "150+"
           },
           "featuresTitle": "Which features do you need?",
           "features": {
@@ -3333,7 +3324,7 @@
         "heroHeadline": "Turn every call",
         "heroAccent": "into opportunity.",
         "heroSubheadline": "Are you a business or a solo professional? Choose MrCall, a true AI digital agent that autonomously handles phone conversations with your customers, interacts with them in clear, natural language, and syncs with your company's business systems.",
-        "benefit1": "Free 7-day trial, no credit card required",
+        "benefit1": "Free browser test without card + 7-day phone trial when choosing a plan",
         "benefit2": "Set up in under 5 minutes",
         "benefit3": "Cancel anytime, no commitment",
         "trustBadge": "Trusted by 1,000+ businesses since 2021"
@@ -3641,7 +3632,7 @@
   },
   "mrcallCredits": {
     "title": "Credits remaining",
-    "tooltip": "A phone call burns ~{factor} credits per minute. Configurator chat and MrCall Desktop burn in proportion to tokens consumed.",
+    "tooltip": "A phone call burns ~{factor} credits per minute, scaled by AI voice usage.",
     "debtNotice": "Negative credit: {amount}. Calls are suspended; the next top-up repays it first."
   }
 }

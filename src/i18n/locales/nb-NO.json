@@ -3025,10 +3025,10 @@
               "title": "Raskt oppsett og naturlig samtale",
               "items": [
                 {
-                  "value": "200 minutter med grunnleggende AI (ca. 100 anrop)"
+                  "value": "2 500 kreditter (~100 min) med grunnleggende AI (ca. 50 anrop)"
                 },
                 {
-                  "value": "Brukerstyrt anropssvar"
+                  "value": "Rask chatbasert oppsett med Før / Etter-forhåndsvisning og stemmetest i nettleseren"
                 },
                 {
                   "value": "Spor etter navn og e-postadresse"
@@ -3053,9 +3053,6 @@
                 },
                 {
                   "value": "Samtalestatistikk og analyser"
-                },
-                {
-                  "value": "MrCall Desktop: e-post, WhatsApp og telefon fra datamaskinen din (inkludert)"
                 }
               ]
             }
@@ -3075,7 +3072,7 @@
               "includesFrom": "Alt fra Essential, pluss:",
               "items": [
                 {
-                  "value": "250 minutter med avansert AI (ca. 130 anrop)"
+                  "value": "5 500 kreditter (~220 min) med avansert AI (ca. 110 anrop)"
                 },
                 {
                   "value": "Smart anropssvar basert pa anroperhistorikk"
@@ -3102,10 +3099,7 @@
                   "value": "Webhook etter samtale: automatisk datalevering til CRM, administrasjonsverktøy eller automatiseringer"
                 },
                 {
-                  "value": "Assistenten videresender anrop til internnumre eller telefonnumre"
-                },
-                {
-                  "value": "MrCall Desktop: e-post, WhatsApp og telefon fra datamaskinen din (inkludert)"
+                  "value": "Assistenten videresender anrop til internnumre eller eksterne numre (på forespørsel)"
                 }
               ]
             }
@@ -3125,7 +3119,7 @@
               "includesFrom": "Alt fra Starter, pluss:",
               "items": [
                 {
-                  "value": "700 minutter med avansert AI, ca. 350 anrop"
+                  "value": "17 000 kreditter (~680 min) med avansert AI (ca. 340 anrop)"
                 },
                 {
                   "value": "Smart anropssvar basert pa anroperhistorikk"
@@ -3137,16 +3131,13 @@
                   "value": "WhatsApp-varsler til bedriften inkludert i planen (sammendrag, transkripsjon)"
                 },
                 {
-                  "value": "Les/skriv data fra eksterne kilder (nettsted, CRM osv.) med 2 timers radgivning inkludert"
+                  "value": "Les/skriv data fra eksterne kilder (nettsted, CRM osv.) med 2 timers rådgivning inkludert (på forespørsel)"
                 },
                 {
                   "value": "Tilpasning av informasjon som skal trekkes ut (produktkode osv.)"
                 },
                 {
                   "value": "Pris inkluderer ikke eventuell avgift"
-                },
-                {
-                  "value": "MrCall Desktop: e-post, WhatsApp og telefon fra datamaskinen din (inkludert)"
                 }
               ]
             }
@@ -3173,9 +3164,9 @@
           "toggleLabelCollapse": "Skjul planrådgiver",
           "callVolumeTitle": "Hvor mange samtaler forventer du per måned?",
           "callVolumeOptions": {
-            "low": "Opptil 100",
-            "medium": "100–300",
-            "high": "300+"
+            "low": "Opptil 50",
+            "medium": "50–150",
+            "high": "150+"
           },
           "featuresTitle": "Hvilke funksjoner trenger du?",
           "features": {
@@ -3329,7 +3320,7 @@
         "heroHeadline": "Turn every call",
         "heroAccent": "into opportunity.",
         "heroSubheadline": "Are you a business or a solo professional? Choose MrCall, a true AI digital agent that autonomously handles phone conversations with your customers, interacts with them in clear, natural language, and syncs with your company's business systems.",
-        "benefit1": "Free 7-day trial, no credit card required",
+        "benefit1": "Gratis nettlesertest uten kort + 7 dagers telefonprøve ved valg av plan",
         "benefit2": "Set up in under 5 minutes",
         "benefit3": "Cancel anytime, no commitment",
         "trustBadge": "Trusted by 1,000+ businesses since 2021"
@@ -3667,7 +3658,7 @@
   },
   "mrcallCredits": {
     "title": "Credits remaining",
-    "tooltip": "A phone call burns ~{factor} credits per minute. Configurator chat and MrCall Desktop burn in proportion to tokens consumed.",
+    "tooltip": "En telefonsamtale bruker ~{factor} kreditter per minutt, justert etter AI-stemmebruk.",
     "debtNotice": "Negativ kreditt: {amount}. Samtaler er stanset; neste påfylling betaler den tilbake først."
   }
 }

@@ -3025,10 +3025,10 @@
               "title": "Nopea käyttöönotto ja luonnollinen keskustelu",
               "items": [
                 {
-                  "value": "200 minuuttia perustekoälyä (noin 100 puhelua)"
+                  "value": "2 500 krediittiä (~100 min) perustekoälyä (noin 50 puhelua)"
                 },
                 {
-                  "value": "Käyttäjän muokattavissa oleva puheluvastaus"
+                  "value": "Nopea määritys chatin kautta Ennen / Jälkeen -esikatselulla ja selaimen äänitestillä"
                 },
                 {
                   "value": "Kysyy nimen ja sähköpostiosoitteen"
@@ -3053,9 +3053,6 @@
                 },
                 {
                   "value": "Puhelutilastot ja analytiikka"
-                },
-                {
-                  "value": "MrCall Desktop: sähköposti, WhatsApp ja puhelin tietokoneeltasi (sisältyy)"
                 }
               ]
             }
@@ -3075,7 +3072,7 @@
               "includesFrom": "Kaikki Essential-paketista, lisäksi:",
               "items": [
                 {
-                  "value": "250 minuuttia edistynyttä tekoälyä (noin 130 puhelua)"
+                  "value": "5 500 krediittiä (~220 min) edistynyttä tekoälyä (noin 110 puhelua)"
                 },
                 {
                   "value": "Älykäs puheluvastaus soittajan historian perusteella"
@@ -3102,10 +3099,7 @@
                   "value": "Puhelun jälkeinen webhook: automaattinen tietojen toimitus CRM:ään, hallintajärjestelmiin tai automaatioihin"
                 },
                 {
-                  "value": "Avustaja siirtää puhelut alanumeroihin tai puhelinnumeroihin"
-                },
-                {
-                  "value": "MrCall Desktop: sähköposti, WhatsApp ja puhelin tietokoneeltasi (sisältyy)"
+                  "value": "Avustaja siirtää puhelut alanumeroihin tai ulkoisiin numeroihin (pyynnöstä)"
                 }
               ]
             }
@@ -3125,7 +3119,7 @@
               "includesFrom": "Kaikki Starter-paketista, lisäksi:",
               "items": [
                 {
-                  "value": "700 minuuttia edistynyttä tekoälyä, noin 350 puhelua"
+                  "value": "17 000 krediittiä (~680 min) edistynyttä tekoälyä (noin 340 puhelua)"
                 },
                 {
                   "value": "Älykäs puheluvastaus soittajan historian perusteella"
@@ -3137,16 +3131,13 @@
                   "value": "WhatsApp-ilmoitukset yritykselle sisältyvät suunnitelmaan (yhteenveto, litterointi)"
                 },
                 {
-                  "value": "Tietojen luku/kirjoitus ulkoisista lähteistä (verkkosivusto, CRM jne.) 2 tunnin konsultointi sisältyy"
+                  "value": "Tietojen luku/kirjoitus ulkoisista lähteistä (verkkosivusto, CRM jne.), sisältäen 2 tunnin konsultoinnin (pyynnöstä)"
                 },
                 {
                   "value": "Poimittavien tietojen mukauttaminen (tuotekoodi jne.)"
                 },
                 {
                   "value": "Hinta ei sisällä mahdollista veroa"
-                },
-                {
-                  "value": "MrCall Desktop: sähköposti, WhatsApp ja puhelin tietokoneeltasi (sisältyy)"
                 }
               ]
             }
@@ -3173,9 +3164,9 @@
           "toggleLabelCollapse": "Piilota pakettisuositus",
           "callVolumeTitle": "Kuinka monta puhelua odotat kuukaudessa?",
           "callVolumeOptions": {
-            "low": "Enintään 100",
-            "medium": "100–300",
-            "high": "300+"
+            "low": "Enintään 50",
+            "medium": "50–150",
+            "high": "150+"
           },
           "featuresTitle": "Mitä ominaisuuksia tarvitset?",
           "features": {
@@ -3329,7 +3320,7 @@
         "heroHeadline": "Turn every call",
         "heroAccent": "into opportunity.",
         "heroSubheadline": "Are you a business or a solo professional? Choose MrCall, a true AI digital agent that autonomously handles phone conversations with your customers, interacts with them in clear, natural language, and syncs with your company's business systems.",
-        "benefit1": "Free 7-day trial, no credit card required",
+        "benefit1": "Ilmainen selaintesti ilman korttia + 7 päivän puhelinkokeilu paketin valinnalla",
         "benefit2": "Set up in under 5 minutes",
         "benefit3": "Cancel anytime, no commitment",
         "trustBadge": "Trusted by 1,000+ businesses since 2021"
@@ -3667,7 +3658,7 @@
   },
   "mrcallCredits": {
     "title": "Credits remaining",
-    "tooltip": "A phone call burns ~{factor} credits per minute. Configurator chat and MrCall Desktop burn in proportion to tokens consumed.",
+    "tooltip": "Puhelu kuluttaa ~{factor} krediittiä minuutissa tekoälyäänen käytön mukaan.",
     "debtNotice": "Negatiivinen saldo: {amount}. Puhelut on keskeytetty; seuraava lataus maksaa sen ensin."
   }
 }

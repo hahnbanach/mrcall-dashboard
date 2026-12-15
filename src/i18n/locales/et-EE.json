@@ -3025,10 +3025,10 @@
               "title": "Kiire seadistus ja loomulik vestlus",
               "items": [
                 {
-                  "value": "200 minutit põhi-AI-d (umbes 100 kõnet)"
+                  "value": "2500 krediiti (~100 min) põhi-AI-d (umbes 50 kõnet)"
                 },
                 {
-                  "value": "Kasutaja poolt muudetav kõnevastus"
+                  "value": "Kiire seadistamine vestluse kaudu koos Enne / Pärast eelvaate ja brauseri hääletestiga"
                 },
                 {
                   "value": "Küsib nime ja e-posti aadressi"
@@ -3053,9 +3053,6 @@
                 },
                 {
                   "value": "Kõnestatistika ja analüütika"
-                },
-                {
-                  "value": "MrCall Desktop: e-post, WhatsApp ja telefon teie arvutist (sisaldub)"
                 }
               ]
             }
@@ -3075,7 +3072,7 @@
               "includesFrom": "Kõik Essentialist, lisaks:",
               "items": [
                 {
-                  "value": "250 minutit täiustatud AI-d (umbes 130 kõnet)"
+                  "value": "5500 krediiti (~220 min) täiustatud AI-d (umbes 110 kõnet)"
                 },
                 {
                   "value": "Nutikas kõnevastus helistaja ajaloo põhjal"
@@ -3102,10 +3099,7 @@
                   "value": "Kõnejärgne webhook: automaatne andmeedastus CRM-i, haldustööriistadesse või automatiseerimistesse"
                 },
                 {
-                  "value": "Assistent suunab kõned läbinumbritele või telefoninumbritele"
-                },
-                {
-                  "value": "MrCall Desktop: e-post, WhatsApp ja telefon teie arvutist (sisaldub)"
+                  "value": "Assistent suunab kõned sise- või välisnumbritele (soovi korral)"
                 }
               ]
             }
@@ -3125,7 +3119,7 @@
               "includesFrom": "Kõik Starterist, lisaks:",
               "items": [
                 {
-                  "value": "700 minutit täiustatud AI-d, umbes 350 kõnet"
+                  "value": "17 000 krediiti (~680 min) täiustatud AI-d (umbes 340 kõnet)"
                 },
                 {
                   "value": "Nutikas kõnevastus helistaja ajaloo põhjal"
@@ -3137,16 +3131,13 @@
                   "value": "WhatsApp-teavitused ettevõttele kaasatud plaanis (kokkuvõte, transkriptsioon)"
                 },
                 {
-                  "value": "Andmete lugemine/kirjutamine välistest allikatest (veebisait, CRM jne) 2 tunni konsultatsiooniga"
+                  "value": "Andmete lugemine/kirjutamine välistest allikatest (veebisait, CRM jne) 2 tunni konsultatsiooniga (soovi korral)"
                 },
                 {
                   "value": "Eralduva teabe kohandamine (tootekood jne)"
                 },
                 {
                   "value": "Hind ei sisalda maksu, kui see on kohaldatav"
-                },
-                {
-                  "value": "MrCall Desktop: e-post, WhatsApp ja telefon teie arvutist (sisaldub)"
                 }
               ]
             }
@@ -3173,9 +3164,9 @@
           "toggleLabelCollapse": "Peida paketisoovitaja",
           "callVolumeTitle": "Mitu kõnet ootate kuus?",
           "callVolumeOptions": {
-            "low": "Kuni 100",
-            "medium": "100–300",
-            "high": "300+"
+            "low": "Kuni 50",
+            "medium": "50–150",
+            "high": "150+"
           },
           "featuresTitle": "Milliseid funktsioone vajate?",
           "features": {
@@ -3329,7 +3320,7 @@
         "heroHeadline": "Turn every call",
         "heroAccent": "into opportunity.",
         "heroSubheadline": "Are you a business or a solo professional? Choose MrCall, a true AI digital agent that autonomously handles phone conversations with your customers, interacts with them in clear, natural language, and syncs with your company's business systems.",
-        "benefit1": "Free 7-day trial, no credit card required",
+        "benefit1": "Tasuta brauseritest ilma kaardita + 7-päevane telefoniproov paketi valimisel",
         "benefit2": "Set up in under 5 minutes",
         "benefit3": "Cancel anytime, no commitment",
         "trustBadge": "Trusted by 1,000+ businesses since 2021"
@@ -3667,7 +3658,7 @@
   },
   "mrcallCredits": {
     "title": "Credits remaining",
-    "tooltip": "A phone call burns ~{factor} credits per minute. Configurator chat and MrCall Desktop burn in proportion to tokens consumed.",
+    "tooltip": "Telefonikõne kulutab ~{factor} krediiti minutis vastavalt AI-hääle kasutusele.",
     "debtNotice": "Negatiivne krediit: {amount}. Kõned on peatatud; järgmine laadimine tasub selle esimesena."
   }
 }

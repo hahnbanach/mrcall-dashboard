@@ -3027,10 +3027,10 @@
               "title": "Schnelle Einrichtung und natürliche Konversation",
               "items": [
                 {
-                  "value": "200 Minuten Basis-KI (ca. 100 Anrufe)"
+                  "value": "2.500 Credits (~100 Min.) Basis-KI (ca. 50 Anrufe)"
                 },
                 {
-                  "value": "Vom Benutzer bearbeitbare Anrufbeantwortung"
+                  "value": "Schnelle Einrichtung per Chat mit Vorher-/Nachher-Vorschau und Sprachtest im Browser"
                 },
                 {
                   "value": "Fragt nach Name, E-Mail-Adresse"
@@ -3055,9 +3055,6 @@
                 },
                 {
                   "value": "Anrufstatistiken und Analysen"
-                },
-                {
-                  "value": "MrCall Desktop: E-Mail, WhatsApp und Telefon vom Computer aus (enthalten)"
                 }
               ]
             }
@@ -3077,7 +3074,7 @@
               "includesFrom": "Alles aus Essentiell, plus:",
               "items": [
                 {
-                  "value": "250 Minuten fortgeschrittene KI (ca. 130 Anrufe)"
+                  "value": "5.500 Credits (~220 Min.) fortgeschrittene KI (ca. 110 Anrufe)"
                 },
                 {
                   "value": "Intelligente Anrufbeantwortung, basierend auf der Anruferhistorie"
@@ -3104,10 +3101,7 @@
                   "value": "Post-Anruf-Webhook: automatische Datenübermittlung an CRM, Verwaltungstools oder Automatisierungen"
                 },
                 {
-                  "value": "Der Assistent leitet Anrufe an Durchwahlen oder Telefonnummern weiter"
-                },
-                {
-                  "value": "MrCall Desktop: E-Mail, WhatsApp und Telefon vom Computer aus (enthalten)"
+                  "value": "Der Assistent leitet Anrufe an Durchwahlen oder externe Rufnummern weiter (auf Anfrage)"
                 }
               ]
             }
@@ -3127,7 +3121,7 @@
               "includesFrom": "Alles aus Starter, plus:",
               "items": [
                 {
-                  "value": "700 Minuten fortgeschrittene KI, ca. 350 Anrufe"
+                  "value": "17.000 Credits (~680 Min.) fortgeschrittene KI (ca. 340 Anrufe)"
                 },
                 {
                   "value": "Intelligente Anrufbeantwortung, basierend auf der Anruferhistorie"
@@ -3139,13 +3133,10 @@
                   "value": "WhatsApp-Benachrichtigungen an das Unternehmen im Plan enthalten (Zusammenfassung, Transkription)"
                 },
                 {
-                  "value": "Lesen und Schreiben von Daten auf externen Quellen (Website, CRM usw.) inklusive 2 Stunden Beratung"
+                  "value": "Lesen und Schreiben von Daten auf externen Quellen (Website, CRM usw.) inklusive 2 Stunden Beratung (auf Anfrage)"
                 },
                 {
                   "value": "Anpassung der zu extrahierenden Informationen (Produktcode usw.)"
-                },
-                {
-                  "value": "MrCall Desktop: E-Mail, WhatsApp und Telefon vom Computer aus (enthalten)"
                 }
               ]
             }
@@ -3172,9 +3163,9 @@
           "toggleLabelCollapse": "Planberater ausblenden",
           "callVolumeTitle": "Wie viele Anrufe erwarten Sie pro Monat?",
           "callVolumeOptions": {
-            "low": "Bis zu 100",
-            "medium": "100–300",
-            "high": "300+"
+            "low": "Bis zu 50",
+            "medium": "50–150",
+            "high": "150+"
           },
           "featuresTitle": "Welche Funktionen benötigen Sie?",
           "features": {
@@ -3328,7 +3319,7 @@
         "heroHeadline": "Mach aus jedem Anruf",
         "heroAccent": "eine Chance.",
         "heroSubheadline": "Sind Sie ein Unternehmen oder Selbstständiger? Wählen Sie MrCall, einen echten KI-Assistenten, der Telefongespräche mit Ihren Kunden autonom führt, in klarer und natürlicher Sprache mit ihnen kommuniziert und sich mit den Systemen Ihres Unternehmens synchronisiert.",
-        "benefit1": "Free 7-day trial, no credit card required",
+        "benefit1": "Kostenloser Browser-Test ohne Karte + 7 Tage Telefontest bei Planwahl",
         "benefit2": "Set up in under 5 minutes",
         "benefit3": "Cancel anytime, no commitment",
         "trustBadge": "Trusted by 1,000+ businesses since 2021"
@@ -3666,7 +3657,7 @@
   },
   "mrcallCredits": {
     "title": "Credits remaining",
-    "tooltip": "A phone call burns ~{factor} credits per minute. Configurator chat and MrCall Desktop burn in proportion to tokens consumed.",
+    "tooltip": "Ein Telefonanruf verbraucht ~{factor} Credits pro Minute, abhängig von der KI-Sprachnutzung.",
     "debtNotice": "Negatives Guthaben: {amount}. Anrufe sind ausgesetzt; die nächste Aufladung gleicht es zuerst aus."
   }
 }
