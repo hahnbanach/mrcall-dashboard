@@ -8,13 +8,13 @@
     <p class="subtitle text-center mb-4">{{ $t('components.whatsappCloud.subtitle') }}</p>
 
     <!-- The status route could not be read -->
-    <div v-if="view === 'failed'" class="whatsapp-cloud-panel" data-testid="whatsapp-failed">
+    <div v-if="view === 'failed'" class="whatsapp-cloud-panel insights-ui" data-testid="whatsapp-failed">
       <Message severity="error" :closable="false">{{ $t('components.whatsappCloud.loadFailed') }}</Message>
       <Button class="mt-3" :label="$t('components.whatsappCloud.retry')" icon="pi pi-refresh" outlined @click="loadStatus"/>
     </div>
 
     <!-- The server does not offer the channel -->
-    <div v-else-if="view === 'unavailable'" class="whatsapp-cloud-panel" data-testid="whatsapp-unavailable">
+    <div v-else-if="view === 'unavailable'" class="whatsapp-cloud-panel insights-ui" data-testid="whatsapp-unavailable">
       <Message severity="info" :closable="false">
         <strong>{{ $t('components.whatsappCloud.unavailable.title') }}</strong>
         <div>{{ $t('components.whatsappCloud.unavailable.text') }}</div>
@@ -24,7 +24,7 @@
     </div>
 
     <!-- No number yet: Meta's Embedded Signup -->
-    <div v-else-if="view === 'connect'" class="whatsapp-cloud-panel" data-testid="whatsapp-connect">
+    <div v-else-if="view === 'connect'" class="whatsapp-cloud-panel insights-ui" data-testid="whatsapp-connect">
       <Card class="mb-4">
         <template #title>{{ $t('components.whatsappCloud.connect.title') }}</template>
         <template #content>
@@ -71,7 +71,7 @@
     </div>
 
     <!-- A number is held for this business -->
-    <div v-else-if="view === 'number'" class="whatsapp-cloud-panel" data-testid="whatsapp-number">
+    <div v-else-if="view === 'number'" class="whatsapp-cloud-panel insights-ui" data-testid="whatsapp-number">
       <Card class="mb-4">
         <template #title>{{ $t('components.whatsappCloud.status.title') }}</template>
         <template #content>
@@ -154,7 +154,7 @@
     </div>
 
     <!-- Message history: kept by StarChat whether or not a number is connected now -->
-    <div v-if="showHistory" class="whatsapp-cloud-panel" data-testid="whatsapp-history">
+    <div v-if="showHistory" class="whatsapp-cloud-panel insights-ui" data-testid="whatsapp-history">
       <Card>
         <template #title>{{ $t('components.whatsappCloud.history.title') }}</template>
         <template #content>
@@ -221,7 +221,7 @@
   </div>
 
   <!-- The number's existing two-step verification PIN, asked for by the server -->
-  <Dialog v-model:visible="pinDialog" modal :header="$t('components.whatsappCloud.pin.title')" :style="{ width: '26rem' }"
+  <Dialog v-model:visible="pinDialog" modal class="insights-ui" :header="$t('components.whatsappCloud.pin.title')" :style="{ width: '26rem' }"
           :closable="phase === 'idle'" :closeOnEscape="phase === 'idle'" @hide="onPinDialogHidden">
     <p>{{ $t('components.whatsappCloud.pin.text') }}</p>
     <Message v-if="pinRejected" severity="error" :closable="false" class="mb-3" data-testid="whatsapp-pin-rejected">
@@ -259,6 +259,10 @@ import { isSessionEnded } from "@/firebase/session";
  * (`available`), the Meta app and configuration the signup uses, and the business's number. A server that does not
  * say `available: true` gets the notice and nothing else: no Facebook script is loaded and no button is drawn. The
  * flow itself, and the reading of the server's answers, live in src/utils/WhatsappSignup.js.
+ *
+ * The panels and the dialog carry `insights-ui` (src/assets/style/insights.less): the dashboard's global button rule
+ * paints every button solid blue, and under that class an outlined, text or danger button looks as PrimeVue means
+ * it, and a paragraph is body text.
  */
 const QUALITY_SEVERITY = { GREEN: "success", YELLOW: "warn", RED: "danger" };
 // The states in which a number is held for the business without serving; `pending` is an unfinished signup and

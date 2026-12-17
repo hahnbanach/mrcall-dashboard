@@ -842,6 +842,7 @@
         "pinRequired": "Det här numret skyddas av en PIN-kod för tvåstegsverifiering. Ange den för att fortsätta.",
         "subscribeFailed": "Meta lät inte MrCall ta emot kontots meddelanden. Inget har gått förlorat: försök igen.",
         "registerFailed": "Meta registrerade inte numret. Inget har gått förlorat: försök igen.",
+        "metaUnavailable": "Meta svarade inte. Försök igen om en stund.",
         "notConfigured": "WhatsApp är inte konfigurerat på den här servern.",
         "network": "Servern kunde inte nås. Kontrollera din anslutning och försök igen.",
         "unknown": "Anslutningen misslyckades (fel {status}). Försök igen; skriv till supporten om det fortsätter.",

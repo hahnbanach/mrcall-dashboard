@@ -235,6 +235,7 @@ const SIGNUP_ANSWERS = {
   pin_required: { key: 'pinRequired', next: 'pin' },
   subscribe_failed: { key: 'subscribeFailed', next: 'retry' },
   register_failed: { key: 'registerFailed', next: 'retry' },
+  meta_unavailable: { key: 'metaUnavailable', next: 'retry' },
   not_configured: { key: 'notConfigured' }
 }
 

@@ -847,6 +847,7 @@
         "pinRequired": "This number is protected by a two-step verification PIN. Enter it to continue.",
         "subscribeFailed": "Meta did not let MrCall receive this account's messages. Nothing is lost: try again.",
         "registerFailed": "Meta did not register the number. Nothing is lost: try again.",
+        "metaUnavailable": "Meta did not answer. Try again in a moment.",
         "notConfigured": "WhatsApp is not configured on this server.",
         "network": "The server could not be reached. Check your connection and try again.",
         "unknown": "The connection failed (error {status}). Try again; if it keeps failing, write to support.",

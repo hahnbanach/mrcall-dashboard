@@ -842,6 +842,7 @@
         "pinRequired": "Tämä numero on suojattu kaksivaiheisen vahvistuksen PIN-koodilla. Anna se jatkaaksesi.",
         "subscribeFailed": "Meta ei antanut MrCallin vastaanottaa tämän tilin viestejä. Mitään ei menetetty: yritä uudelleen.",
         "registerFailed": "Meta ei rekisteröinyt numeroa. Mitään ei menetetty: yritä uudelleen.",
+        "metaUnavailable": "Meta ei vastannut. Yritä hetken kuluttua uudelleen.",
         "notConfigured": "WhatsAppia ei ole määritetty tälle palvelimelle.",
         "network": "Palvelimeen ei saatu yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
         "unknown": "Yhdistäminen epäonnistui (virhe {status}). Yritä uudelleen; jos se epäonnistuu yhä, kirjoita tukeen.",

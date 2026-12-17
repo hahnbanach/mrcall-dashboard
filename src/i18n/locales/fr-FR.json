@@ -844,6 +844,7 @@
         "pinRequired": "Ce numéro est protégé par un code PIN de vérification en deux étapes. Saisissez-le pour continuer.",
         "subscribeFailed": "Meta n'a pas permis à MrCall de recevoir les messages de ce compte. Rien n'est perdu : réessayez.",
         "registerFailed": "Meta n'a pas enregistré le numéro. Rien n'est perdu : réessayez.",
+        "metaUnavailable": "Meta n'a pas répondu. Réessayez dans un instant.",
         "notConfigured": "WhatsApp n'est pas configuré sur ce serveur.",
         "network": "Le serveur n'a pas pu être joint. Vérifiez votre connexion et réessayez.",
         "unknown": "La connexion a échoué (erreur {status}). Réessayez ; si cela persiste, écrivez à l'assistance.",

@@ -842,6 +842,7 @@
         "pinRequired": "Dit nummer is beveiligd met een pincode voor verificatie in twee stappen. Voer die in om verder te gaan.",
         "subscribeFailed": "Meta liet MrCall de berichten van dit account niet ontvangen. Er is niets verloren: probeer het opnieuw.",
         "registerFailed": "Meta heeft het nummer niet geregistreerd. Er is niets verloren: probeer het opnieuw.",
+        "metaUnavailable": "Meta heeft niet geantwoord. Probeer het zo opnieuw.",
         "notConfigured": "WhatsApp is op deze server niet ingesteld.",
         "network": "De server kon niet worden bereikt. Controleer uw verbinding en probeer het opnieuw.",
         "unknown": "De koppeling is mislukt (fout {status}). Probeer het opnieuw; schrijf de support als het blijft mislukken.",

@@ -44,7 +44,7 @@ const MAY_EQUAL_ENGLISH = new Set(['title', 'pin.label', 'send.typeText', 'histo
 describe('WhatsApp page: every key in all 12 locales', () => {
   it('en-US has a message for every answer of StarChat the page can receive', () => {
     const signupCodes = ['phone_number_in_use', 'business_already_connected', 'code_exchange_failed', 'number_not_in_account',
-      'pin_required', 'subscribe_failed', 'register_failed', 'not_configured']
+      'pin_required', 'subscribe_failed', 'register_failed', 'meta_unavailable', 'not_configured']
     const signupKeys = [
       ...signupCodes.map((code) => signupFailure(httpError(409, { code })).key),
       signupFailure(httpError(403, '')).key,

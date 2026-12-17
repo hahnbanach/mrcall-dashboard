@@ -305,6 +305,7 @@ describe("StarChat's answers to the signup", () => {
     [422, 'pin_required', 'pinRequired', 'pin'],
     [502, 'subscribe_failed', 'subscribeFailed', 'retry'],
     [502, 'register_failed', 'registerFailed', 'retry'],
+    [502, 'meta_unavailable', 'metaUnavailable', 'retry'],
     [503, 'not_configured', 'notConfigured', null]
   ])('%i %s is explained by %s', (status, code, key, next) => {
     expect(signupFailure(httpError(status, { code, detail: 'x' }))).toMatchObject({ key, next, status })

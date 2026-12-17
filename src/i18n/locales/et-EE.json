@@ -842,6 +842,7 @@
         "pinRequired": "See number on kaitstud kaheastmelise kinnitamise PIN-koodiga. Jätkamiseks sisestage see.",
         "subscribeFailed": "Meta ei lubanud MrCallil selle konto sõnumeid vastu võtta. Midagi ei läinud kaotsi: proovige uuesti.",
         "registerFailed": "Meta ei registreerinud numbrit. Midagi ei läinud kaotsi: proovige uuesti.",
+        "metaUnavailable": "Meta ei vastanud. Proovige hetke pärast uuesti.",
         "notConfigured": "WhatsApp ei ole selles serveris seadistatud.",
         "network": "Serveriga ei saadud ühendust. Kontrollige oma ühendust ja proovige uuesti.",
         "unknown": "Ühendamine ebaõnnestus (viga {status}). Proovige uuesti; kui see kordub, kirjutage klienditoele.",

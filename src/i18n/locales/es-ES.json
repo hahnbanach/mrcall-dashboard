@@ -856,6 +856,7 @@
         "pinRequired": "Este número está protegido por un PIN de verificación en dos pasos. Introdúcelo para continuar.",
         "subscribeFailed": "Meta no ha permitido que MrCall reciba los mensajes de esta cuenta. No se ha perdido nada: inténtalo de nuevo.",
         "registerFailed": "Meta no ha registrado el número. No se ha perdido nada: inténtalo de nuevo.",
+        "metaUnavailable": "Meta no ha respondido. Inténtalo de nuevo en un momento.",
         "notConfigured": "WhatsApp no está configurado en este servidor.",
         "network": "No se ha podido contactar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
         "unknown": "La conexión ha fallado (error {status}). Inténtalo de nuevo; si sigue fallando, escribe a soporte.",

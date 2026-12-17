@@ -18,7 +18,7 @@ page `/whatsappweb` is a different product and is not touched by this one.
 
 | Part | File |
 |---|---|
-| The page: views, signup, PIN dialog, disconnect, send form, history table | `src/components/WhatsappCloudApi.vue` |
+| The page: views, signup, PIN dialog, disconnect, send form, history table (its panels carry `insights-ui`, `src/assets/style/insights.less`, for the button variants) | `src/components/WhatsappCloudApi.vue` |
 | The routed wrapper | `src/views/WhatsappCloud.vue`, route `WhatsappCloud` in `src/router/index.js` (chunk `whatsapp`) |
 | The flow without a screen: availability, the `message` listener, the pairing of the two halves, the reading of every answer, the SDK loader | `src/utils/WhatsappSignup.js` |
 | The requests | `src/utils/WhatsappCloud.js` |
@@ -100,7 +100,7 @@ A refusal is read by its name, in the body's `code` (or `error`, as the send rou
 | 409 `phone_number_in_use`, `business_already_connected` | explains which; the customer starts over |
 | 422 `code_exchange_failed`, `number_not_in_account` | explains which; the customer starts over |
 | 422 `pin_required` | asks for the number's existing six-digit two-step PIN and posts the same body with `existingPin`; refused again, the dialog says the PIN was not accepted |
-| 502 `subscribe_failed`, `register_failed` | explains which and offers to post the same body again, which the server resumes from the row it kept |
+| 502 `subscribe_failed`, `register_failed`, `meta_unavailable` | explains which and offers to post the same body again, which the server resumes from the row it kept |
 | 503 `not_configured` | the channel is not configured |
 | no answer | offers to post the same body again |
 
