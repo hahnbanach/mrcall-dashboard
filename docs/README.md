@@ -31,6 +31,7 @@ Entry point for this repository's documentation. Start here.
 | [integration/google-oauth.md](integration/google-oauth.md) | Google sign-in, per-skill calendar authorization (chat handoff and manual editor) and scope ownership |
 | [integration/zylch-integration.md](integration/zylch-integration.md) | mrcall-agent integration: chat, installed-skill preview/Save/recovery and supported OAuth handoff |
 | [integration/restaurant-booking.md](integration/restaurant-booking.md) | Restaurant bookings page: what it owns versus the skill form, the page switch, what every booking carries, staff warnings, call-back requests (apply, Undo), the StarChat routes it uses |
+| [integration/whatsapp-cloud.md](integration/whatsapp-cloud.md) | WhatsApp page: when the channel and its menu entry exist, Meta's Embedded Signup as the browser runs it, the StarChat routes and answers it reads, what the Meta app must be configured with |
 
 The call insights contract (what calls said: outcomes and the calls without a conversation, topics, quality signals,
 assistants to review, call reports and their jobs, callers' requests by category, and the conversation list's own
