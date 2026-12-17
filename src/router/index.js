@@ -39,6 +39,7 @@ const SuccessPayment = () => import(/* webpackChunkName: "payment" */ '@/views/S
 const SuccessPaymentProduct = () => import(/* webpackChunkName: "payment" */ '@/views/SuccessPaymentProduct')
 const TermsAndConditions = () => import(/* webpackChunkName: "legal" */ '@/views/TermsAndConditions')
 const Whatsappweb = () => import(/* webpackChunkName: "business" */ '@/views/Whatsappweb')
+const WhatsappCloud = () => import(/* webpackChunkName: "whatsapp" */ '@/views/WhatsappCloud.vue')
 import { readyUser } from '@/firebase/sessionReady';
 import { isAdmitted } from '@/firebase/admission';
 import {createRouter, createWebHistory} from 'vue-router'
@@ -312,6 +313,14 @@ const routes = [
     path: '/whatsappweb',
     name: 'Whatsappweb',
     component: Whatsappweb,
+    props: true
+  },
+  {
+    // one business's WhatsApp number through Meta's Cloud API: ?id=<business>. Reached from the business card's menu,
+    // which shows the entry only where StarChat reports the channel available (src/utils/WhatsappSignup.js)
+    path: '/whatsapp-cloud',
+    name: 'WhatsappCloud',
+    component: WhatsappCloud,
     props: true
   },
   {

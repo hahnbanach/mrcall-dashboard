@@ -309,6 +309,8 @@ import DirectVoiceButton from "@/components/webcall/DirectVoiceButton.vue";
 import { preferredVoiceEncoding } from '@/utils/VoiceEncoding'
 import { fetchCreditBalance, creditsToEuro, creditState } from '@/utils/CreditBalance'
 import { billingDataState, BILLING_SECTION } from '@/utils/BillingData'
+import WhatsappCloud from '@/utils/WhatsappCloud'
+import { channelAvailable } from '@/utils/WhatsappSignup'
 import TextChatWidget from "@/components/webcall/TextChatWidget.vue";
 import OwnerSelector from "@/components/reseller/OwnerSelector.vue";
 //import Plans from '@/components/Plans'
@@ -382,6 +384,8 @@ export default {
       router,
       customerRecord,
       enableSubscriptionButton: false,
+      // whether StarChat offers the WhatsApp Cloud channel; null until asked, and false on any doubt
+      whatsappCloudAvailable: null,
       user: computed(() => store.state.user),
       authIsReady: computed(() => store.state.authIsReady),
       showProgressBar: false,
@@ -461,6 +465,14 @@ export default {
         icon: 'pi pi-whatsapp',
         command: () => this.router.push('/whatsappweb?businessId=' + business.businessId)
       })
+      // The official WhatsApp channel, only where StarChat says it exists (probeWhatsappCloud)
+      if (this.whatsappCloudAvailable) {
+        items.push({
+          label: this.$t('components.whatsappCloud.menuLabel'),
+          icon: 'pi pi-whatsapp',
+          command: () => this.router.push(`/whatsapp-cloud?id=${business.businessId}`)
+        })
+      }
       if (business.variables.OUTBOUND_CALLS_ENABLED === 'true') {
         items.push({
           label: 'Outbound Calls',
@@ -803,11 +815,27 @@ export default {
         //console.debug("RESULT: ", response.data)
         //console.debug("RESULTMAP: ", map)
         this.businesses = map
+        if (response.data && response.data.length !== 0) this.probeWhatsappCloud(response.data[0].businessId)
         this.showProgressBar = false
       }).catch((error) => {
         console.error(error)
         this.showProgressBar = false
       })
+    },
+    /**
+     * Asks StarChat once whether the WhatsApp Cloud channel exists on this server, through the status of one of the
+     * listed businesses: availability is the server's configuration, the same for every business. Only an explicit
+     * `available: true` shows the menu entry. A StarChat without the channel answers without that field, and
+     * production has no Meta configuration, so there the entry never appears; an error hides it too, silently.
+     */
+    async probeWhatsappCloud(businessId) {
+      if (this.whatsappCloudAvailable !== null || !businessId) return
+      this.whatsappCloudAvailable = false
+      try {
+        this.whatsappCloudAvailable = channelAvailable(await WhatsappCloud.getStatus(this.user, businessId))
+      } catch {
+        this.whatsappCloudAvailable = false
+      }
     },
     async templateList() {
       this.showProgressBar = true;

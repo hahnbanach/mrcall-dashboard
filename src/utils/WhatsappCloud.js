@@ -19,10 +19,16 @@ export default {
             return response.data;
         });
     },
-    signupCallback: function(user, credentials) {
+    /**
+     * Completes Meta's Embedded Signup: StarChat exchanges the code, subscribes to the account and registers the
+     * number. The body is built by `signupRequest` (src/utils/WhatsappSignup.js); the answer carries the fields of
+     * `getStatus`. No token is ever sent from here: the administrator route `signup/callback`, which takes one, is
+     * not for the dashboard.
+     */
+    signup: function(user, request) {
         return axios.post(
-            BASE_URL + `/signup/callback`,
-            credentials,
+            BASE_URL + `/signup`,
+            request,
             { headers: getHeaders(user) }
         ).then((response) => {
             return response.data;
