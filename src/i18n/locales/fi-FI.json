@@ -828,6 +828,8 @@
         "metaReference": "Viite Metan tukea varten: {reference}",
         "noCode": "Metan ikkuna suljettiin viimeisellä näytöllä painamatta Valmis-painiketta, joten valtuutusta ei saatu. Aloita alusta ja paina lopuksi Valmis.",
         "noSession": "Meta valtuutti yhdistämisen mutta ei kertonut, mille numerolle. Aloita alusta.",
+        "accountOnly": "Meta jakoi WhatsApp Business -tilisi mutta ei puhelinnumeroa. Aloita alusta ja lisää tai valitse numero, jota haluat käyttää.",
+        "diagnosticHint": "Jos tämä toistuu, kopioi alla olevat rivit ja lähetä ne tukeen:",
         "noNumber": "Metan ikkuna päättyi ilman puhelinnumeroa. Aloita alusta ja lisää numero, jota haluat käyttää.",
         "businessAppNumber": "Tämä numero on käytössä WhatsApp Business -sovelluksessa. Tällaisia numeroita ei voi vielä yhdistää: valitse numero, jota ei ole rekisteröity sovellukseen.",
         "sdkError": "Facebookin kirjautumisikkunaa ei voitu avata. Lataa sivu uudelleen ja yritä uudelleen."

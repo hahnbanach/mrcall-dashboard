@@ -77,7 +77,7 @@ describe('the message listener', () => {
   })
 
   it('reads a finish, as a string or as an object', () => {
-    const expected = { kind: 'finish', onBusinessApp: false, phoneNumberId: '111', wabaId: '222', metaBusinessId: '333' }
+    const expected = { kind: 'finish', name: 'FINISH', fields: 'business_id,phone_number_id,waba_id', onBusinessApp: false, phoneNumberId: '111', wabaId: '222', metaBusinessId: '333' }
     expect(readSignupEvent(finishEvent())).toEqual(expected)
     expect(readSignupEvent({ origin: FACEBOOK, data: JSON.parse(finishEvent().data) })).toEqual(expected)
   })
@@ -178,7 +178,7 @@ describe('the two halves of Embedded Signup', () => {
     const run = launchEmbeddedSignup({ FB: s.FB, configId: '99', target: s.target })
     s.closeWith({ authResponse: { code: 'CODE-3' } })
     await vi.advanceTimersByTimeAsync(SESSION_GRACE_MS)
-    await expect(run.promise).resolves.toEqual({ outcome: 'no_session' })
+    await expect(run.promise).resolves.toMatchObject({ outcome: 'no_session' })
     expect(s.listeners.size).toBe(0)
   })
 
@@ -187,7 +187,7 @@ describe('the two halves of Embedded Signup', () => {
     const run = launchEmbeddedSignup({ FB: s.FB, configId: '99', target: s.target })
     s.post(finishEvent())
     s.closeWith({ authResponse: null, status: 'unknown' })
-    await expect(run.promise).resolves.toEqual({ outcome: 'no_code' })
+    await expect(run.promise).resolves.toMatchObject({ outcome: 'no_code' })
   })
 
   it('reports a cancel with the step the customer left at', async () => {
@@ -211,7 +211,7 @@ describe('the two halves of Embedded Signup', () => {
     const run = launchEmbeddedSignup({ FB: s.FB, configId: '99', target: s.target })
     s.post({ origin: FACEBOOK, data: JSON.stringify({ type: 'WA_EMBEDDED_SIGNUP', event: 'ERROR', data: { error_message: 'Try later', error_code: '7', session_id: 'abc' } }) })
     s.closeWith({ authResponse: null })
-    await expect(run.promise).resolves.toEqual({ outcome: 'meta_error', message: 'Try later', reference: '7 / abc' })
+    await expect(run.promise).resolves.toMatchObject({ outcome: 'meta_error', message: 'Try later', reference: '7 / abc' })
   })
 
   it('lets the customer go on after an error: a later finish wins, and a finish is never replaced', async () => {
@@ -224,13 +224,51 @@ describe('the two halves of Embedded Signup', () => {
     await expect(run.promise).resolves.toMatchObject({ outcome: 'finished', code: 'CODE-4' })
   })
 
+  it('carries a diagnostic with event names and field NAMES only, never values or the code', async () => {
+    const s = stage()
+    const run = launchEmbeddedSignup({ FB: s.FB, configId: '99', target: s.target })
+    s.post({ origin: FACEBOOK, data: JSON.stringify({ type: 'WA_EMBEDDED_SIGNUP', event: 'SOMETHING_NEW', data: { secret_value: 'VALUE-XYZ', b: 1 } }) })
+    s.post({ origin: FACEBOOK, data: 'not json' })
+    s.closeWith({ authResponse: { code: 'CODE-SECRET' }, status: 'connected' })
+    await vi.advanceTimersByTimeAsync(SESSION_GRACE_MS)
+    const result = await run.promise
+    expect(result.outcome).toBe('no_session')
+    expect(result.diagnostic).toContain('event=SOMETHING_NEW')
+    expect(result.diagnostic).toContain('data=[b,secret_value]')
+    expect(result.diagnostic).toContain('not a JSON object')
+    expect(result.diagnostic).toContain('config_id=yes')
+    expect(result.diagnostic).toContain('extras.version=v5')
+    expect(result.diagnostic).toContain('authResponse=[code]')
+    expect(result.diagnostic).not.toContain('VALUE-XYZ')
+    expect(result.diagnostic).not.toContain('CODE-SECRET')
+  })
+
+  it('says so when Meta posted no message at all (a plain login)', async () => {
+    const s = stage()
+    const run = launchEmbeddedSignup({ FB: s.FB, configId: '99', target: s.target })
+    s.closeWith({ authResponse: { code: 'CODE-6' } })
+    await vi.advanceTimersByTimeAsync(SESSION_GRACE_MS)
+    const result = await run.promise
+    expect(result.diagnostic).toContain('no message from facebook.com received')
+  })
+
+  it('reports a finish with an account and no number as account_only, reading object ids too', async () => {
+    const s = stage()
+    const run = launchEmbeddedSignup({ FB: s.FB, configId: '99', target: s.target })
+    s.post({ origin: FACEBOOK, data: JSON.stringify({ type: 'WA_EMBEDDED_SIGNUP', event: 'FINISH_ONLY_WABA', data: { messaging_account_ids: [{ id: '222' }] } }) })
+    s.closeWith({ authResponse: { code: 'CODE-7' } })
+    const result = await run.promise
+    expect(result.outcome).toBe('account_only')
+    expect(result.diagnostic).toContain('FINISH_ONLY_WABA')
+  })
+
   it('never pairs a code with an event from another origin', async () => {
     const s = stage()
     const run = launchEmbeddedSignup({ FB: s.FB, configId: '99', target: s.target })
     s.post({ ...finishEvent({ phone_number_id: '666', waba_id: '666' }), origin: 'https://evil.example' })
     s.closeWith({ authResponse: { code: 'CODE-5' } })
     await vi.advanceTimersByTimeAsync(SESSION_GRACE_MS)
-    await expect(run.promise).resolves.toEqual({ outcome: 'no_session' })
+    await expect(run.promise).resolves.toMatchObject({ outcome: 'no_session' })
   })
 
   it('refuses a finish without a number or an account, and a number that stays in the Business app', async () => {
@@ -238,13 +276,13 @@ describe('the two halves of Embedded Signup', () => {
     let run = launchEmbeddedSignup({ FB: s.FB, configId: '99', target: s.target })
     s.post(finishEvent({ phone_number_id: undefined }, 'FINISH_ONLY_WABA'))
     s.closeWith({ authResponse: { code: 'C' } })
-    await expect(run.promise).resolves.toEqual({ outcome: 'no_number' })
+    await expect(run.promise).resolves.toMatchObject({ outcome: 'account_only' })
 
     s = stage()
     run = launchEmbeddedSignup({ FB: s.FB, configId: '99', target: s.target })
     s.post(finishEvent({ is_on_biz_app: true }, 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING'))
     s.closeWith({ authResponse: { code: 'C' } })
-    await expect(run.promise).resolves.toEqual({ outcome: 'business_app_number' })
+    await expect(run.promise).resolves.toMatchObject({ outcome: 'business_app_number' })
   })
 
   it('settles once: a second callback or a late event changes nothing', async () => {

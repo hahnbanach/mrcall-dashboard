@@ -833,6 +833,8 @@
         "metaReference": "Reference for Meta's support: {reference}",
         "noCode": "Meta's window was closed on its last screen without pressing Finish, so no authorization arrived. Start again and press Finish at the end.",
         "noSession": "Meta authorized the connection but did not say which number it is for. Start again.",
+        "accountOnly": "Meta shared your WhatsApp Business account but no phone number. Start again and add or choose the number you want to use.",
+        "diagnosticHint": "If this happens again, copy the lines below and send them to support:",
         "noNumber": "Meta's window ended without a phone number. Start again and add the number you want to use.",
         "businessAppNumber": "This number is in use in the WhatsApp Business app. Connecting such numbers is not available yet: choose a number that is not registered in the app.",
         "sdkError": "Facebook's sign-in window could not be opened. Reload the page and try again."

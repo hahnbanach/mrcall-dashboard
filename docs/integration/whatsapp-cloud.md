@@ -61,7 +61,7 @@ Meta's reference is `developers.facebook.com/documentation/business-messaging/wh
    `WA_EMBEDDED_SIGNUP`. A finish carries `phone_number_id`, `business_id` and the WhatsApp Business account, which
    version 5 sends as `messaging_account_ids` (an array; the first is used) and earlier versions as `waba_id`.
 4. The SDK calls back when the window closes, with `authResponse.code` when the customer pressed Finish. The two
-   halves are paired whatever their order; the late one has five seconds after the callback.
+   halves are paired whatever their order; the late one has ten seconds after the callback.
 
 | Outcome | What the page does |
 |---|---|
@@ -70,8 +70,17 @@ Meta's reference is `developers.facebook.com/documentation/business-messaging/wh
 | `ERROR`, then the window closed without a code | shows Meta's message, with its error code and session id as a reference |
 | finish without a code (closed on the last screen without Finish) | asks to start again and press Finish |
 | code without a finish in the grace time | posts nothing and asks to start again |
+| finish with an account and no number (`account_only`) | says Meta shared the account without a number, asks to start again and add one |
 | finish without a number or an account | asks to start again and add a number |
 | a number that stays in the WhatsApp Business app | says such numbers cannot be connected yet |
+
+Every outcome except a finished signup and a cancellation also shows a copyable diagnostic: the options given to
+`FB.login` (is `config_id` present, `extras.version`, `features`), the names of what `FB.login` returned, the event
+and the field NAMES of the last signup event, and one line per message received from a facebook.com origin (type,
+event, field names). Values and the code are never shown. "no message from facebook.com received" with a code present
+means Meta ran a plain Facebook Login: the Embedded Signup screens (business portfolio, WhatsApp account, number,
+SMS code) never ran, which is a Meta-side matter (the configuration, or an app authorization that already exists),
+not a page fault.
 
 An `ERROR` event does not end the flow by itself, because the customer can go on in the window; a finish is never
 replaced by a later event.

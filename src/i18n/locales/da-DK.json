@@ -828,6 +828,8 @@
         "metaReference": "Reference til Metas support: {reference}",
         "noCode": "Metas vindue blev lukket på det sidste skærmbillede uden tryk på Afslut, så der kom ingen godkendelse. Start forfra, og tryk på Afslut til sidst.",
         "noSession": "Meta godkendte tilslutningen, men oplyste ikke for hvilket nummer. Start forfra.",
+        "accountOnly": "Meta delte din WhatsApp Business-konto, men intet telefonnummer. Start forfra og tilføj eller vælg det nummer, du vil bruge.",
+        "diagnosticHint": "Hvis det sker igen, kopier linjerne herunder og send dem til support:",
         "noNumber": "Metas vindue sluttede uden et telefonnummer. Start forfra, og tilføj det nummer, du vil bruge.",
         "businessAppNumber": "Dette nummer bruges i appen WhatsApp Business. Sådanne numre kan endnu ikke tilsluttes: vælg et nummer, der ikke er registreret i appen.",
         "sdkError": "Facebooks loginvindue kunne ikke åbnes. Genindlæs siden, og prøv igen."

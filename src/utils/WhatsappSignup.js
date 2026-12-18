@@ -18,7 +18,7 @@
 export const SDK_URL = 'https://connect.facebook.net/en_US/sdk.js'
 export const SIGNUP_EVENT_TYPE = 'WA_EMBEDDED_SIGNUP'
 /** How long the half that is late may still arrive after the SDK has reported the window closed. */
-export const SESSION_GRACE_MS = 5000
+export const SESSION_GRACE_MS = 10000
 
 const text = (value) => (typeof value === 'string' ? value.trim() : typeof value === 'number' ? String(value) : '')
 
@@ -55,6 +55,45 @@ export function isFacebookOrigin (origin) {
   return url.protocol === 'https:' && (url.hostname === 'facebook.com' || url.hostname.endsWith('.facebook.com'))
 }
 
+/** An account id inside `messaging_account_ids`, which is a list of ids; an object carrying `id` is read too. */
+function accountId (entry) {
+  if (entry && typeof entry === 'object') return text(entry.id)
+  return text(entry)
+}
+
+/**
+ * What a message from Facebook's origin looked like, for the operator to copy when a signup fails: the origin's host,
+ * the `type` and `event` names and the NAMES of the fields in `data`. Never a value, and never the code.
+ */
+export function describeMessage (event) {
+  if (!event || !isFacebookOrigin(event.origin)) return null
+  let body = event.data
+  let json = true
+  if (typeof body === 'string') {
+    try { body = JSON.parse(body) } catch { body = null; json = false }
+  }
+  const host = new URL(event.origin).hostname
+  if (!json || !body || typeof body !== 'object') return `${host}: not a JSON object`
+  const data = body.data && typeof body.data === 'object' ? Object.keys(body.data).sort().join(',') : (body.data === undefined ? 'no data' : typeof body.data)
+  const safe = (v) => (typeof v === 'string' ? v.slice(0, 60) : typeof v)
+  return `${host}: type=${safe(body.type)} event=${safe(body.event)} data=[${data}] top=[${Object.keys(body).sort().join(',')}]`
+}
+
+/** What was passed to FB.login, as names and the fixed settings (the configuration id is a public identifier, not a secret). */
+export function describeOptions (options) {
+  const o = options || {}
+  const extras = o.extras && typeof o.extras === 'object' ? o.extras : {}
+  const features = Array.isArray(extras.features) ? extras.features.map((f) => `${f && f.name}:${f && f.enabled}`).join(',') : 'none'
+  return `options: config_id=${o.config_id ? 'yes' : 'MISSING'} response_type=${o.response_type} extras.version=${extras.version} features=[${features}]`
+}
+
+/** The names, not the values, of what FB.login handed back. */
+export function describeLogin (response) {
+  if (!response || typeof response !== 'object') return `login: ${response === null ? 'null' : typeof response}`
+  const auth = response.authResponse && typeof response.authResponse === 'object' ? Object.keys(response.authResponse).sort().join(',') : 'none'
+  return `login: status=${typeof response.status === 'string' ? response.status.slice(0, 30) : typeof response.status} authResponse=[${auth}]`
+}
+
 /**
  * One `message` event read as a signup event, or null for anything else: another origin, the SDK's own non-JSON
  * messages, another type, an event name this page does not know.
@@ -85,9 +124,11 @@ export function readSignupEvent (event) {
     const accounts = Array.isArray(data.messaging_account_ids) ? data.messaging_account_ids : []
     return {
       kind: 'finish',
+      name,
+      fields: Object.keys(data).sort().join(','),
       onBusinessApp: data.is_on_biz_app === true || name === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING',
       phoneNumberId: text(data.phone_number_id),
-      wabaId: text(data.waba_id) || text(accounts[0]),
+      wabaId: text(data.waba_id) || accountId(accounts[0]) || accountId(Array.isArray(data.waba_ids) ? data.waba_ids[0] : null),
       metaBusinessId: text(data.business_id)
     }
   }
@@ -111,9 +152,22 @@ export function loginOptions (configId) {
 
 /** The outcome of a window that closed, from the two halves: `login` is what FB.login reported, `session` the last event. */
 function outcomeOf (login, session, waited) {
+  const r = outcomeCore(login, session, waited)
+  return r && r.outcome !== 'finished' && r.outcome !== 'cancelled' ? { ...r, diagnostic: diagnosticOf(login, session) } : r
+}
+
+function diagnosticOf (login, session) {
+  const lines = [login.options || 'options: unknown', login.description || 'login: none']
+  if (session && session.kind === 'finish') lines.push(`last signup event: ${session.name} data=[${session.fields}]`)
+  lines.push(...(login.seen && login.seen.length ? login.seen.map((m) => `message ${m}`) : ['no message from facebook.com received']))
+  return lines.join('\n')
+}
+
+function outcomeCore (login, session, waited) {
   if (login.code) {
     if (session && session.kind === 'finish') {
       if (session.onBusinessApp) return { outcome: 'business_app_number' }
+      if (session.wabaId && !session.phoneNumberId) return { outcome: 'account_only' }
       if (!session.phoneNumberId || !session.wabaId) return { outcome: 'no_number' }
       return {
         outcome: 'finished',
@@ -143,7 +197,9 @@ function outcomeOf (login, session, waited) {
  *   { outcome: 'meta_error', message, reference }   Meta showed the customer an error and they closed the window
  *   { outcome: 'no_code' }                  closed on the last screen without pressing Finish: assets exist, no code
  *   { outcome: 'no_session' }               a code and no finish event within the grace time
- *   { outcome: 'no_number' }                a finish without a number or an account
+ *   { outcome: 'account_only' }             a finish that shares the account and no number
+ *   { outcome: 'no_number' }                a finish without a number and without an account
+ * Every outcome but `finished` and `cancelled` also carries `diagnostic`: lines of event names and field NAMES.
  *   { outcome: 'business_app_number' }      a number that stays in the WhatsApp Business app
  *   { outcome: 'sdk_error' }                FB.login itself threw
  *   { outcome: 'abandoned' }                `cancel()` was called (the page was left)
@@ -156,6 +212,7 @@ export function launchEmbeddedSignup ({ FB, configId, target = window, graceMs =
   let login = null
   let timer = null
   let done = false
+  const seen = []
   let resolve
   const promise = new Promise((r) => { resolve = r })
 
@@ -167,6 +224,8 @@ export function launchEmbeddedSignup ({ FB, configId, target = window, graceMs =
     resolve(result)
   }
   function onMessage (event) {
+    const seenLine = describeMessage(event)
+    if (seenLine && seen.length < 20) seen.push(seenLine)
     const read = readSignupEvent(event)
     if (!read) return
     if (read.kind === 'finish' || !session || session.kind !== 'finish') session = read
@@ -176,13 +235,14 @@ export function launchEmbeddedSignup ({ FB, configId, target = window, graceMs =
   target.addEventListener('message', onMessage)
   try {
     // A plain function: the SDK refuses an async one as its callback.
+    const options = loginOptions(configId)
     FB.login((response) => {
       if (done || login) return
       const code = response && response.authResponse ? text(response.authResponse.code) : ''
-      login = { code }
+      login = { code, description: describeLogin(response), options: describeOptions(options), seen }
       settle(outcomeOf(login, session, false))
       if (!done) timer = setTimeout(() => settle(outcomeOf(login, session, true)), graceMs)
-    }, loginOptions(configId))
+    }, options)
   } catch (error) {
     console.error('FB.login failed:', error)
     settle({ outcome: 'sdk_error' })

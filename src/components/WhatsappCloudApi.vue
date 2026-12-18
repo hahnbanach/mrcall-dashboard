@@ -50,6 +50,10 @@
           <Message v-if="notice" :severity="notice.severity" :closable="false" class="mb-3" data-testid="whatsapp-notice">
             <div>{{ notice.text }}</div>
             <div v-if="notice.detail" class="whatsapp-cloud-detail">{{ notice.detail }}</div>
+            <div v-if="notice.diagnostic" class="mt-2" data-testid="whatsapp-diagnostic">
+              <div class="whatsapp-cloud-detail">{{ $t("components.whatsappCloud.outcome.diagnosticHint") }}</div>
+              <pre class="whatsapp-cloud-diagnostic">{{ notice.diagnostic }}</pre>
+            </div>
             <Button v-if="notice.next === 'retry'" class="mt-2" size="small" outlined icon="pi pi-refresh" data-testid="whatsapp-retry"
                     :label="$t('components.whatsappCloud.retry')" :disabled="phase !== 'idle'" @click="postSignup()"/>
             <Button v-if="notice.next === 'pin'" class="mt-2" size="small" outlined icon="pi pi-lock"
@@ -431,13 +435,15 @@ export default {
           return {
             severity: "error",
             text: result.message ? t("metaError", { message: result.message }) : t("metaErrorNoMessage"),
-            detail: result.reference ? t("metaReference", { reference: result.reference }) : ""
+            detail: result.reference ? t("metaReference", { reference: result.reference }) : "",
+            diagnostic: result.diagnostic
           };
-        case "no_code": return { severity: "warn", text: t("noCode") };
-        case "no_session": return { severity: "error", text: t("noSession") };
-        case "no_number": return { severity: "warn", text: t("noNumber") };
-        case "business_app_number": return { severity: "warn", text: t("businessAppNumber") };
-        default: return { severity: "error", text: t("sdkError") };
+        case "no_code": return { severity: "warn", text: t("noCode"), diagnostic: result.diagnostic };
+        case "no_session": return { severity: "error", text: t("noSession"), diagnostic: result.diagnostic };
+        case "no_number": return { severity: "warn", text: t("noNumber"), diagnostic: result.diagnostic };
+        case "account_only": return { severity: "warn", text: t("accountOnly"), diagnostic: result.diagnostic };
+        case "business_app_number": return { severity: "warn", text: t("businessAppNumber"), diagnostic: result.diagnostic };
+        default: return { severity: "error", text: t("sdkError"), diagnostic: result.diagnostic };
       }
     },
     /**
@@ -622,6 +628,13 @@ export default {
 .whatsapp-cloud-detail {
   font-size: 0.85em;
   opacity: 0.8;
+}
+.whatsapp-cloud-diagnostic {
+  margin: 0.25rem 0 0;
+  font-size: 0.8em;
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: all;
 }
 .whatsapp-cloud-text {
   white-space: pre-wrap;

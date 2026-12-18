@@ -828,6 +828,8 @@
         "metaReference": "Referentie voor de support van Meta: {reference}",
         "noCode": "Het venster van Meta is op het laatste scherm gesloten zonder op Voltooien te drukken, dus er is geen autorisatie binnengekomen. Begin opnieuw en druk aan het einde op Voltooien.",
         "noSession": "Meta heeft de koppeling geautoriseerd maar niet gezegd voor welk nummer. Begin opnieuw.",
+        "accountOnly": "Meta heeft je WhatsApp Business-account gedeeld maar geen telefoonnummer. Begin opnieuw en voeg het nummer toe of kies het nummer dat je wilt gebruiken.",
+        "diagnosticHint": "Gebeurt dit opnieuw, kopieer dan de onderstaande regels en stuur ze naar support:",
         "noNumber": "Het venster van Meta eindigde zonder telefoonnummer. Begin opnieuw en voeg het nummer toe dat u wilt gebruiken.",
         "businessAppNumber": "Dit nummer wordt gebruikt in de WhatsApp Business-app. Zulke nummers koppelen kan nog niet: kies een nummer dat niet in de app is geregistreerd.",
         "sdkError": "Het inlogvenster van Facebook kon niet worden geopend. Laad de pagina opnieuw en probeer het nog eens."

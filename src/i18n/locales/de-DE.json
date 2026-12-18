@@ -830,6 +830,8 @@
         "metaReference": "Referenz für den Meta-Support: {reference}",
         "noCode": "Das Fenster von Meta wurde auf der letzten Seite geschlossen, ohne auf Fertig zu klicken, daher kam keine Autorisierung an. Beginne erneut und klicke am Ende auf Fertig.",
         "noSession": "Meta hat die Verbindung autorisiert, aber nicht mitgeteilt, für welche Nummer. Beginne erneut.",
+        "accountOnly": "Meta hat dein WhatsApp-Business-Konto geteilt, aber keine Telefonnummer. Beginne erneut und füge die Nummer hinzu oder wähle sie aus.",
+        "diagnosticHint": "Wenn das erneut passiert, kopiere die folgenden Zeilen und sende sie an den Support:",
         "noNumber": "Das Fenster von Meta endete ohne Telefonnummer. Beginne erneut und füge die Nummer hinzu, die du verwenden möchtest.",
         "businessAppNumber": "Diese Nummer wird in der WhatsApp-Business-App verwendet. Solche Nummern können noch nicht verbunden werden: Wähle eine Nummer, die nicht in der App registriert ist.",
         "sdkError": "Das Anmeldefenster von Facebook konnte nicht geöffnet werden. Lade die Seite neu und versuche es erneut."

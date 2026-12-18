@@ -71,7 +71,7 @@ describe('WhatsApp page: every key in all 12 locales', () => {
     for (const key of new Set(literal)) expect(reference, key).toHaveProperty([key])
     // the keys built at run time: outcomes of Meta's window, the number's states, message statuses, quality
     for (const key of ['outcome.cancelled', 'outcome.cancelledNoStep', 'outcome.metaError', 'outcome.metaErrorNoMessage',
-      'outcome.metaReference', 'outcome.noCode', 'outcome.noSession', 'outcome.noNumber', 'outcome.businessAppNumber',
+      'outcome.metaReference', 'outcome.noCode', 'outcome.noSession', 'outcome.noNumber', 'outcome.accountOnly', 'outcome.diagnosticHint', 'outcome.businessAppNumber',
       'outcome.sdkError', 'status.connected', 'status.restricted', 'status.disconnecting', 'status.restrictedText',
       'status.disconnectingText', 'status.quality.GREEN', 'status.quality.YELLOW', 'status.quality.RED', 'status.quality.UNKNOWN',
       'history.inbound', 'history.outbound', 'history.statuses.sent', 'history.statuses.delivered', 'history.statuses.read',

@@ -828,6 +828,8 @@
         "metaReference": "Viide Meta toele: {reference}",
         "noCode": "Meta aken suleti viimasel ekraanil ilma nuppu Lõpeta vajutamata, seega volitust ei saabunud. Alustage uuesti ja vajutage lõpus Lõpeta.",
         "noSession": "Meta volitas ühenduse, kuid ei öelnud, millise numbri jaoks. Alustage uuesti.",
+        "accountOnly": "Meta jagas teie WhatsApp Business kontot, kuid mitte telefoninumbrit. Alustage uuesti ning lisage või valige number, mida soovite kasutada.",
+        "diagnosticHint": "Kui see kordub, kopeerige allolevad read ja saatke need toele:",
         "noNumber": "Meta aken lõppes ilma telefoninumbrita. Alustage uuesti ja lisage number, mida soovite kasutada.",
         "businessAppNumber": "See number on kasutusel rakenduses WhatsApp Business. Selliste numbrite ühendamine ei ole veel saadaval: valige number, mis ei ole rakenduses registreeritud.",
         "sdkError": "Facebooki sisselogimisakent ei õnnestunud avada. Laadige leht uuesti ja proovige veel kord."
