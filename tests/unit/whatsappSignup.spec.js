@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import {
   channelAvailable, signupSettings, isFacebookOrigin, readSignupEvent, loginOptions, launchEmbeddedSignup,
-  signupRequest, signupFailure, sendFailure, historyTotal, isPin, loadFacebookSdk, SDK_URL, SESSION_GRACE_MS
+  signupRequest, signupFailure, signupMayHaveSucceeded, signupConfirmed, sendFailure, historyTotal, isPin, loadFacebookSdk, SDK_URL, SESSION_GRACE_MS
 } from '@/utils/WhatsappSignup'
 
 /**
@@ -444,5 +444,26 @@ describe("Meta's SDK", () => {
     await vi.advanceTimersByTimeAsync(1000)
     await outcome
     vi.useRealTimers()
+  })
+})
+
+describe('a signup whose answer may have been lost', () => {
+  it('is worth a status check after no answer or a 5xx, and not after an answer that refuses', () => {
+    expect(signupMayHaveSucceeded(new Error('Network Error'))).toBe(true)
+    expect(signupMayHaveSucceeded(httpError(500, ''))).toBe(true)
+    expect(signupMayHaveSucceeded(httpError(502, { code: 'register_failed' }))).toBe(true)
+    expect(signupMayHaveSucceeded(httpError(503, ''))).toBe(true)
+    expect(signupMayHaveSucceeded(httpError(409, { code: 'phone_number_in_use' }))).toBe(false)
+    expect(signupMayHaveSucceeded(httpError(422, { code: 'code_exchange_failed' }))).toBe(false)
+    expect(signupMayHaveSucceeded(httpError(403, ''))).toBe(false)
+  })
+
+  it('is confirmed only by a status that says connected for the number the signup named', () => {
+    const body = { phoneNumberId: '111' }
+    expect(signupConfirmed({ connected: true, phoneNumberId: '111' }, body)).toBe(true)
+    expect(signupConfirmed({ connected: true, phoneNumberId: '999' }, body)).toBe(false)
+    expect(signupConfirmed({ connected: false, phoneNumberId: '111' }, body)).toBe(false)
+    expect(signupConfirmed({ available: true }, body)).toBe(false)
+    expect(signupConfirmed(null, body)).toBe(false)
   })
 })

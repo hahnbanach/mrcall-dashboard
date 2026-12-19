@@ -234,6 +234,36 @@ describe('WhatsApp page', () => {
     page.unmount()
   })
 
+  it('shows success, not a failure, when the signup answer is lost but the status route says the number is connected', async () => {
+    for (const lost of [new Error('Network Error'), httpError(503, ''), httpError(500, { code: 'internal_error' })]) {
+      vi.restoreAllMocks()
+      const status = vi.spyOn(WhatsappCloud, 'getStatus').mockResolvedValueOnce(AVAILABLE).mockResolvedValue(CONNECTED)
+      const signup = vi.spyOn(WhatsappCloud, 'signup').mockRejectedValueOnce(lost)
+      const page = draw()
+      await flushPromises()
+      page.find('[data-testid="whatsapp-connect-button"]').element.click()
+      await closeMetaWindow({ event: FINISH, response: { authResponse: { code: 'CODE-L' } } })
+      expect(signup).toHaveBeenCalledTimes(1)
+      expect(status).toHaveBeenCalledWith({ accessToken: 'token' }, 'biz-1')
+      expect(page.find('[data-testid="whatsapp-notice"]').exists()).toBe(false)
+      expect(page.find('[data-testid="whatsapp-state"]').text()).toBe('Connected')
+      page.unmount()
+    }
+  })
+
+  it('still shows the failure when the signup answer is lost and the status route says the number is not connected', async () => {
+    vi.spyOn(WhatsappCloud, 'getStatus').mockResolvedValue(AVAILABLE)
+    const signup = vi.spyOn(WhatsappCloud, 'signup').mockRejectedValueOnce(new Error('Network Error'))
+    const page = draw()
+    await flushPromises()
+    page.find('[data-testid="whatsapp-connect-button"]').element.click()
+    await closeMetaWindow({ event: FINISH, response: { authResponse: { code: 'CODE-N' } } })
+    expect(signup).toHaveBeenCalledTimes(1)
+    expect(page.find('[data-testid="whatsapp-notice"]').exists()).toBe(true)
+    expect(page.find('[data-testid="whatsapp-retry"]').exists()).toBe(true)
+    page.unmount()
+  })
+
   it('offers to send the same request again after a 502, and starts over after a refusal for good', async () => {
     vi.spyOn(WhatsappCloud, 'getStatus').mockResolvedValue(AVAILABLE)
     const signup = vi.spyOn(WhatsappCloud, 'signup')

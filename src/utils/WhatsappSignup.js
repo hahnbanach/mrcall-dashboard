@@ -312,6 +312,23 @@ export function signupFailure (error) {
 }
 
 /**
+ * Whether a failed signup POST may have connected the number all the same: the answer never came (no response, a
+ * timeout) or the server failed (5xx). The server finishes the signup even when the answer is lost, and the code in
+ * the request is spent, so the page asks the status route before it shows a failure.
+ */
+export function signupMayHaveSucceeded (error) {
+  const status = error && error.response ? Number(error.response.status) : 0
+  return !status || status >= 500
+}
+
+/** Whether the status route says the number the signup named is connected for the business. */
+export function signupConfirmed (status, body) {
+  if (!status || typeof status !== 'object' || status.connected !== true) return false
+  const wanted = body && body.phoneNumberId ? text(body.phoneNumberId) : ''
+  return !wanted || text(status.phoneNumberId) === wanted
+}
+
+/**
  * A failed send as `{ key, lastInboundAt, reason }`, keys under `components.whatsappCloud.send`. `windowClosed` is
  * WhatsApp's 24-hour rule: a free-form message is allowed only within 24 hours of the contact's last message, and
  * StarChat says when that was.

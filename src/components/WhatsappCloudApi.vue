@@ -250,7 +250,7 @@ import { useToast } from "primevue/usetoast";
 import { useConfirm } from "primevue/useconfirm";
 import WhatsappCloud from "@/utils/WhatsappCloud";
 import {
-  channelAvailable, signupSettings, loadFacebookSdk, launchEmbeddedSignup, signupRequest, signupFailure,
+  channelAvailable, signupSettings, loadFacebookSdk, launchEmbeddedSignup, signupRequest, signupFailure, signupMayHaveSucceeded, signupConfirmed,
   sendFailure, historyTotal, isPin
 } from "@/utils/WhatsappSignup";
 import { isSessionEnded } from "@/firebase/session";
@@ -459,9 +459,29 @@ export default {
       try {
         await WhatsappCloud.signup(this.user, this.signupBody);
       } catch (error) {
-        this.phase = "idle";
-        if (isSessionEnded(error)) return;
+        if (isSessionEnded(error)) {
+          this.phase = "idle";
+          return;
+        }
         console.error("WhatsApp signup failed:", error?.response?.status, error?.response?.data?.code);
+        // The answer may have been lost after the server connected the number: ask before showing a failure.
+        let confirmed = false;
+        if (signupMayHaveSucceeded(error)) {
+          try {
+            confirmed = signupConfirmed(await WhatsappCloud.getStatus(this.user, this.businessId), this.signupBody);
+          } catch (statusError) {
+            console.error("WhatsApp status after a failed signup failed:", statusError);
+          }
+        }
+        if (confirmed) {
+          this.signupBody = null;
+          this.pinDialog = false;
+          this.phase = "idle";
+          this.toast.add({ severity: "success", summary: this.$t("components.whatsappCloud.answer.connected"), life: 5000 });
+          await this.loadStatus();
+          return;
+        }
+        this.phase = "idle";
         const failure = signupFailure(error);
         if (failure.next === "pin") {
           this.openPinDialog(Boolean(existingPin));
