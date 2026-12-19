@@ -358,7 +358,11 @@
           "taxId": "momsregistreringsnummer eller skattenummer",
           "channel": "SDI-kod eller PEC"
         }
-      }
+      },
+      "whatsappConnect": "Anslut WhatsApp via Meta",
+      "whatsappLocked": "Anslut WhatsApp via Meta (från Starter)",
+      "whatsappBlocked": "WhatsApp {number}: pausad tills Starter",
+      "tryChat": "Prova assistenten i chatten"
     },
     "contacts": {
       "title": "Kontakter",
@@ -812,7 +816,7 @@
         "title": "Anslut ett WhatsApp-nummer",
         "subtitle": "Meta öppnar ett fönster där du loggar in med Facebook, väljer eller skapar ditt WhatsApp Business-konto och verifierar telefonnumret. MrCall ser aldrig ditt Facebook-lösenord.",
         "paymentTitle": "Meta fakturerar dig för WhatsApp-meddelanden",
-        "payment": "MrCall kan inte betala Meta åt dig. Lägg till din egen betalningsmetod för ditt WhatsApp Business-konto i Metas WhatsApp Manager: utan den slutar Meta leverera din assistents svar när den kostnadsfria kvoten är slut.",
+        "payment": "Lägg till en betalningsmetod i ditt WhatsApp Business-konto i Metas WhatsApp Manager under anslutningen: MrCall kan inte betala Meta åt dig, och utan den levererar Meta inte meddelanden som ditt företag startar (till exempel efter ett samtal) eller din assistents svar när den kostnadsfria kvoten är slut.",
         "button": "Anslut med Facebook",
         "preparing": "Läser in Facebooks inloggning…",
         "sdkBlocked": "Facebooks inloggning kunde inte läsas in. Stäng av innehållsblockerare för den här sidan och försök igen.",
@@ -848,7 +852,8 @@
         "notConfigured": "WhatsApp är inte konfigurerat på den här servern.",
         "network": "Servern kunde inte nås. Kontrollera din anslutning och försök igen.",
         "unknown": "Anslutningen misslyckades (fel {status}). Försök igen; skriv till supporten om det fortsätter.",
-        "metaDetail": "Metas svar: {detail}"
+        "metaDetail": "Metas svar: {detail}",
+        "planRequired": "WhatsApp finns från Starter-planen."
       },
       "pin": {
         "title": "PIN-kod för tvåstegsverifiering",
@@ -924,6 +929,10 @@
           "failed": "Misslyckades",
           "received": "Mottaget"
         }
+      },
+      "planNotice": {
+        "title": "WhatsApp kräver Starter-planen",
+        "text": "Ditt nummer förblir anslutet och dina meddelanden sparas, men din assistent svarar inte på WhatsApp-meddelanden förrän du går över till Starter eller högre."
       }
     },
     "analytics": {

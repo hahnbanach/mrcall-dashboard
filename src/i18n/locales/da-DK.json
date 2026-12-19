@@ -358,7 +358,11 @@
           "taxId": "momsnummer eller skattenummer",
           "channel": "SDI-kode eller PEC"
         }
-      }
+      },
+      "whatsappConnect": "Tilslut WhatsApp via Meta",
+      "whatsappLocked": "Tilslut WhatsApp via Meta (fra Starter)",
+      "whatsappBlocked": "WhatsApp {number}: sat på pause indtil Starter",
+      "tryChat": "Prøv assistenten i chatten"
     },
     "contacts": {
       "title": "Kontakter",
@@ -812,7 +816,7 @@
         "title": "Tilslut et WhatsApp-nummer",
         "subtitle": "Meta åbner et vindue, hvor du logger ind med Facebook, vælger eller opretter din WhatsApp Business-konto og bekræfter telefonnummeret. MrCall ser aldrig din Facebook-adgangskode.",
         "paymentTitle": "Meta opkræver dig for WhatsApp-beskeder",
-        "payment": "MrCall kan ikke betale Meta på dine vegne. Tilføj din egen betalingsmetode til din WhatsApp Business-konto i Metas WhatsApp Manager: uden den holder Meta op med at levere din assistents svar, når den gratis kvote er brugt.",
+        "payment": "Tilføj en betalingsmetode til din WhatsApp Business-konto i Metas WhatsApp Manager under tilslutningen: MrCall kan ikke betale Meta for dig, og uden den leverer Meta ikke beskeder, som din virksomhed starter (for eksempel efter et opkald), eller din assistents svar, når den gratis kvote er brugt op.",
         "button": "Tilslut med Facebook",
         "preparing": "Indlæser Facebooks login…",
         "sdkBlocked": "Facebooks login kunne ikke indlæses. Slå indholdsblokering fra for denne side, og prøv igen.",
@@ -848,7 +852,8 @@
         "notConfigured": "WhatsApp er ikke konfigureret på denne server.",
         "network": "Serveren kunne ikke nås. Kontrollér din forbindelse, og prøv igen.",
         "unknown": "Tilslutningen mislykkedes (fejl {status}). Prøv igen; skriv til support, hvis det bliver ved.",
-        "metaDetail": "Metas svar: {detail}"
+        "metaDetail": "Metas svar: {detail}",
+        "planRequired": "WhatsApp er tilgængelig fra Starter-planen."
       },
       "pin": {
         "title": "Pinkode til totrinsbekræftelse",
@@ -924,6 +929,10 @@
           "failed": "Mislykkedes",
           "received": "Modtaget"
         }
+      },
+      "planNotice": {
+        "title": "WhatsApp kræver Starter-planen",
+        "text": "Dit nummer forbliver tilsluttet, og dine beskeder gemmes, men din assistent svarer ikke på WhatsApp-beskeder, før du skifter til Starter eller højere."
       }
     },
     "analytics": {

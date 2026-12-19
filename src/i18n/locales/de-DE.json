@@ -359,7 +359,11 @@
           "taxId": "USt-IdNr. oder Steuernummer",
           "channel": "SDI-Code oder PEC"
         }
-      }
+      },
+      "whatsappConnect": "WhatsApp über Meta verbinden",
+      "whatsappLocked": "WhatsApp über Meta verbinden (ab Starter)",
+      "whatsappBlocked": "WhatsApp {number}: pausiert bis Starter",
+      "tryChat": "Den Assistenten im Chat ausprobieren"
     },
     "contacts": {
       "title": "Kontakte",
@@ -814,7 +818,7 @@
         "title": "WhatsApp-Nummer verbinden",
         "subtitle": "Meta öffnet ein Fenster, in dem du dich mit Facebook anmeldest, dein WhatsApp-Business-Konto auswählst oder anlegst und die Telefonnummer bestätigst. MrCall sieht dein Facebook-Passwort nie.",
         "paymentTitle": "Meta stellt dir die WhatsApp-Nachrichten in Rechnung",
-        "payment": "MrCall kann Meta nicht in deinem Namen bezahlen. Hinterlege deine eigene Zahlungsmethode für dein WhatsApp-Business-Konto im WhatsApp Manager von Meta: Ohne sie stellt Meta die Antworten deines Assistenten nicht mehr zu, sobald das kostenlose Kontingent aufgebraucht ist.",
+        "payment": "Fügen Sie bei der Verbindung im WhatsApp Manager von Meta eine Zahlungsmethode zu Ihrem WhatsApp-Business-Konto hinzu: MrCall kann Meta nicht für Sie bezahlen, und ohne sie stellt Meta Nachrichten, die Ihr Unternehmen startet (zum Beispiel nach einem Anruf), sowie die Antworten Ihres Assistenten nach dem Ende des Freikontingents nicht zu.",
         "button": "Mit Facebook verbinden",
         "preparing": "Facebook-Anmeldung wird geladen…",
         "sdkBlocked": "Die Facebook-Anmeldung konnte nicht geladen werden. Schalte Inhaltsblocker für diese Seite aus und versuche es erneut.",
@@ -850,7 +854,8 @@
         "notConfigured": "WhatsApp ist auf diesem Server nicht eingerichtet.",
         "network": "Der Server war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
         "unknown": "Die Verbindung ist fehlgeschlagen (Fehler {status}). Versuche es erneut; wenn es weiter fehlschlägt, schreibe dem Support.",
-        "metaDetail": "Antwort von Meta: {detail}"
+        "metaDetail": "Antwort von Meta: {detail}",
+        "planRequired": "WhatsApp ist ab dem Starter-Tarif verfügbar."
       },
       "pin": {
         "title": "PIN der Verifizierung in zwei Schritten",
@@ -926,6 +931,10 @@
           "failed": "Fehlgeschlagen",
           "received": "Empfangen"
         }
+      },
+      "planNotice": {
+        "title": "WhatsApp erfordert den Starter-Tarif",
+        "text": "Ihre Nummer bleibt verbunden und Ihre Nachrichten bleiben erhalten, aber Ihr Assistent antwortet nicht auf WhatsApp-Nachrichten, bis Sie auf Starter oder höher wechseln."
       }
     },
     "analytics": {

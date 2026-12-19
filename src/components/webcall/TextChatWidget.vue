@@ -2,6 +2,7 @@
   <div class="text-chat-widget" :class="{ 'chat-open': chatOpen }">
     <!-- Toggle button -->
     <Button
+      v-if="!hideButton"
       :label="buttonLabel"
       :icon="buttonIcon"
       iconPos="right"
@@ -86,7 +87,9 @@ import { auth } from '@/firebase/config'
 
 const props = defineProps({
   businessId: { type: String, required: true },
-  disabled:   { type: Boolean, default: false }
+  disabled:   { type: Boolean, default: false },
+  // the owner opens the chat from another control (the card's "More actions" menu); no toggle button is drawn
+  hideButton: { type: Boolean, default: false }
 })
 
 const emit = defineEmits(['chat-started', 'chat-ended', 'error'])
@@ -356,6 +359,8 @@ function toggleChat() {
     openChat()
   }
 }
+
+defineExpose({ toggleChat })
 
 // Focus input when chat opens
 watch(chatOpen, (open) => {

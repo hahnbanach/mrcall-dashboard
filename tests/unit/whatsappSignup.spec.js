@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import {
   channelAvailable, signupSettings, isFacebookOrigin, readSignupEvent, loginOptions, launchEmbeddedSignup,
-  signupRequest, signupFailure, signupMayHaveSucceeded, signupConfirmed, sendFailure, historyTotal, isPin, loadFacebookSdk, SDK_URL, SESSION_GRACE_MS
+  signupRequest, signupFailure, whatsappButtonState, planBlocksNumber, signupMayHaveSucceeded, signupConfirmed, sendFailure, historyTotal, isPin, loadFacebookSdk, SDK_URL, SESSION_GRACE_MS
 } from '@/utils/WhatsappSignup'
 
 /**
@@ -465,5 +465,31 @@ describe('a signup whose answer may have been lost', () => {
     expect(signupConfirmed({ connected: false, phoneNumberId: '111' }, body)).toBe(false)
     expect(signupConfirmed({ available: true }, body)).toBe(false)
     expect(signupConfirmed(null, body)).toBe(false)
+  })
+})
+
+describe('the business card WhatsApp button state', () => {
+  const offered = { available: true }
+  it('is hidden unless the server offers the channel', () => {
+    for (const status of [null, undefined, {}, { available: false }, { available: 'true' }, 'x'])
+      expect(whatsappButtonState(status).kind).toBe('hidden')
+  })
+  it('connects where the plan allows and locks where it is below Starter', () => {
+    expect(whatsappButtonState({ ...offered, connected: false, planAllowed: true }).kind).toBe('connect')
+    expect(whatsappButtonState({ ...offered, connected: false }).kind).toBe('connect')
+    expect(whatsappButtonState({ ...offered, connected: false, planAllowed: false }).kind).toBe('locked')
+  })
+  it('shows the number as connected, and as blocked when the plan fell below Starter', () => {
+    expect(whatsappButtonState({ ...offered, connected: true, planAllowed: true, phoneNumber: '+39 1' }))
+      .toEqual({ kind: 'connected', phoneNumber: '+39 1' })
+    expect(whatsappButtonState({ ...offered, connected: true, planAllowed: false, phoneNumber: '+39 1' }))
+      .toEqual({ kind: 'blocked', phoneNumber: '+39 1' })
+  })
+  it('flags a number whose plan is below Starter, and only on an explicit false', () => {
+    expect(planBlocksNumber({ planAllowed: false })).toBe(true)
+    for (const status of [{ planAllowed: true }, {}, null]) expect(planBlocksNumber(status)).toBe(false)
+  })
+  it('maps the server refusal plan_required to its own message', () => {
+    expect(signupFailure({ response: { status: 403, data: { code: 'plan_required' } } }).key).toBe('planRequired')
   })
 })

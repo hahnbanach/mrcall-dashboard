@@ -296,7 +296,8 @@ const SIGNUP_ANSWERS = {
   subscribe_failed: { key: 'subscribeFailed', next: 'retry' },
   register_failed: { key: 'registerFailed', next: 'retry' },
   meta_unavailable: { key: 'metaUnavailable', next: 'retry' },
-  not_configured: { key: 'notConfigured' }
+  not_configured: { key: 'notConfigured' },
+  plan_required: { key: 'planRequired' }
 }
 
 /** A failed signup request as `{ key, next, status, detail }`; a 401 never reaches here (the interceptor ends the session). */
@@ -405,4 +406,25 @@ export function loadFacebookSdk ({ appId, graphVersion }, { win = window, doc = 
     doc.head.appendChild(script)
   })
   return sdkLoad
+}
+
+/**
+ * What the business card's WhatsApp button shows, from StarChat's status of the business. The plan rule is the
+ * server's (`planAllowed`: Starter and above), never guessed from the template here.
+ *   - `hidden`: the server does not offer the channel, or its answer is unreadable;
+ *   - `connected`: a number serves the business and its plan allows it;
+ *   - `blocked`: a number is held but the plan is below Starter: the assistant is paused, the number is kept;
+ *   - `locked`: no number and the plan is below Starter: the entry is shown and cannot be selected;
+ *   - `connect`: no number, the plan allows it.
+ */
+export function whatsappButtonState (status) {
+  if (!channelAvailable(status)) return { kind: 'hidden', phoneNumber: '' }
+  const planAllowed = status.planAllowed !== false
+  if (status.connected === true) return { kind: planAllowed ? 'connected' : 'blocked', phoneNumber: text(status.phoneNumber) }
+  return { kind: planAllowed ? 'connect' : 'locked', phoneNumber: '' }
+}
+
+/** Whether a business that holds a number is on a plan that no longer lets the assistant answer on it. */
+export function planBlocksNumber (status) {
+  return Boolean(status) && typeof status === 'object' && status.planAllowed === false
 }

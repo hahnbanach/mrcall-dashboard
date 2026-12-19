@@ -358,7 +358,11 @@
           "taxId": "ALV-tunniste tai verotunniste",
           "channel": "SDI-koodi tai PEC"
         }
-      }
+      },
+      "whatsappConnect": "Yhdistä WhatsApp Metan kautta",
+      "whatsappLocked": "Yhdistä WhatsApp Metan kautta (Starterista alkaen)",
+      "whatsappBlocked": "WhatsApp {number}: tauolla Starteriin asti",
+      "tryChat": "Kokeile avustajaa chatissa"
     },
     "contacts": {
       "title": "Yhteystiedot",
@@ -812,7 +816,7 @@
         "title": "Yhdistä WhatsApp-numero",
         "subtitle": "Meta avaa ikkunan, jossa kirjaudut Facebookilla, valitset tai luot WhatsApp Business -tilisi ja vahvistat puhelinnumeron. MrCall ei koskaan näe Facebook-salasanaasi.",
         "paymentTitle": "Meta laskuttaa WhatsApp-viestit sinulta",
-        "payment": "MrCall ei voi maksaa Metalle puolestasi. Lisää oma maksutapasi WhatsApp Business -tiliisi Metan WhatsApp Managerissa: ilman sitä Meta lakkaa toimittamasta avustajasi vastauksia, kun maksuton kiintiö on käytetty.",
+        "payment": "Lisää yhdistämisen aikana maksutapa WhatsApp Business -tilillesi Metan WhatsApp Managerissa: MrCall ei voi maksaa Metalle puolestasi, ja ilman maksutapaa Meta ei toimita yrityksesi aloittamia viestejä (esimerkiksi puhelun jälkeen) eikä avustajasi vastauksia ilmaiskiintiön päätyttyä.",
         "button": "Yhdistä Facebookilla",
         "preparing": "Ladataan Facebook-kirjautumista…",
         "sdkBlocked": "Facebook-kirjautumista ei voitu ladata. Poista sisällönestot käytöstä tällä sivulla ja yritä uudelleen.",
@@ -848,7 +852,8 @@
         "notConfigured": "WhatsAppia ei ole määritetty tälle palvelimelle.",
         "network": "Palvelimeen ei saatu yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
         "unknown": "Yhdistäminen epäonnistui (virhe {status}). Yritä uudelleen; jos se epäonnistuu yhä, kirjoita tukeen.",
-        "metaDetail": "Metan vastaus: {detail}"
+        "metaDetail": "Metan vastaus: {detail}",
+        "planRequired": "WhatsApp on käytettävissä Starter-paketista alkaen."
       },
       "pin": {
         "title": "Kaksivaiheisen vahvistuksen PIN-koodi",
@@ -924,6 +929,10 @@
           "failed": "Epäonnistui",
           "received": "Vastaanotettu"
         }
+      },
+      "planNotice": {
+        "title": "WhatsApp edellyttää Starter-pakettia",
+        "text": "Numerosi pysyy yhdistettynä ja viestisi säilyvät, mutta avustajasi ei vastaa WhatsApp-viesteihin ennen kuin siirryt Starteriin tai ylempään pakettiin."
       }
     },
     "analytics": {

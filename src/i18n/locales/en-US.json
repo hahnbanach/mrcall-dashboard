@@ -363,7 +363,11 @@
           "taxId": "VAT number or tax code",
           "channel": "SDI code or PEC"
         }
-      }
+      },
+      "whatsappConnect": "Connect WhatsApp via Meta",
+      "whatsappLocked": "Connect WhatsApp via Meta (from Starter)",
+      "whatsappBlocked": "WhatsApp {number}: paused until Starter",
+      "tryChat": "Try the assistant in chat"
     },
     "contacts": {
       "title": "Contacts",
@@ -817,7 +821,7 @@
         "title": "Connect a WhatsApp number",
         "subtitle": "Meta opens a window where you sign in with Facebook, choose or create your WhatsApp Business account and verify the phone number. MrCall never sees your Facebook password.",
         "paymentTitle": "Meta bills WhatsApp messages to you",
-        "payment": "MrCall cannot pay Meta on your behalf. Add your own payment method to your WhatsApp Business account in Meta's WhatsApp Manager: without it, Meta stops delivering your assistant's replies once the free allowance is used up.",
+        "payment": "Add a payment method to your WhatsApp Business account in Meta's WhatsApp Manager during the connection: MrCall cannot pay Meta for you, and without one Meta does not deliver the messages your business starts (after a call, for example) or your assistant's replies once the free allowance is used up.",
         "button": "Connect with Facebook",
         "preparing": "Loading Facebook's sign-in…",
         "sdkBlocked": "Facebook's sign-in could not be loaded. Turn off any content blocker for this page and try again.",
@@ -853,7 +857,8 @@
         "notConfigured": "WhatsApp is not configured on this server.",
         "network": "The server could not be reached. Check your connection and try again.",
         "unknown": "The connection failed (error {status}). Try again; if it keeps failing, write to support.",
-        "metaDetail": "Meta's answer: {detail}"
+        "metaDetail": "Meta's answer: {detail}",
+        "planRequired": "WhatsApp is available from the Starter plan."
       },
       "pin": {
         "title": "Two-step verification PIN",
@@ -929,6 +934,10 @@
           "failed": "Failed",
           "received": "Received"
         }
+      },
+      "planNotice": {
+        "title": "WhatsApp needs the Starter plan",
+        "text": "Your number stays connected and your messages are kept, but your assistant does not answer WhatsApp messages until you move to Starter or above."
       }
     },
     "analytics": {

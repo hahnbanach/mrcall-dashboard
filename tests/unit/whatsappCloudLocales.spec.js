@@ -80,6 +80,21 @@ describe('WhatsApp page: every key in all 12 locales', () => {
     }
   })
 
+  it('every locale has the card button labels, the chat menu entry, the plan notice and the plan refusal', () => {
+    for (const [locale, messages] of Object.entries(LOCALES)) {
+      const b = messages.components.businesses
+      for (const key of ['whatsappConnect', 'whatsappLocked', 'whatsappBlocked', 'tryChat'])
+        expect(typeof b[key] === 'string' && b[key].trim() !== '', `${locale} businesses.${key}`).toBe(true)
+      expect(b.whatsappBlocked, locale).toContain('{number}')
+      const w = messages.components.whatsappCloud
+      expect(w.planNotice.title && w.planNotice.text && w.answer.planRequired, locale).toBeTruthy()
+    }
+    expect(enUS.components.businesses.whatsappLocked).toBe('Connect WhatsApp via Meta (from Starter)')
+    expect(enUS.components.businesses.whatsappConnect).toBe('Connect WhatsApp via Meta')
+    expect(enUS.components.businesses.tryChat).toBe('Try the assistant in chat')
+    expect(itIT.components.businesses.tryChat).toBe("Prova l'assistente in chat")
+  })
+
   it("en-US carries Meta's reminder that the customer adds their own payment method in Meta", () => {
     expect(reference['connect.payment']).toMatch(/payment method/)
     expect(reference['connect.payment']).toMatch(/WhatsApp Manager/)

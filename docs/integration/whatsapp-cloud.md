@@ -22,8 +22,8 @@ page `/whatsappweb` is a different product and is not touched by this one.
 | The routed wrapper | `src/views/WhatsappCloud.vue`, route `WhatsappCloud` in `src/router/index.js` (chunk `whatsapp`) |
 | The flow without a screen: availability, the `message` listener, the pairing of the two halves, the reading of every answer, the SDK loader | `src/utils/WhatsappSignup.js` |
 | The requests | `src/utils/WhatsappCloud.js` |
-| The menu entry and its probe | `getMoreMenuItems` and `probeWhatsappCloud` in `src/components/Businesses.vue` |
-| Strings, 12 locales | `components.whatsappCloud.*` |
+| The card's WhatsApp button, its statuses and the "Try the assistant in chat" menu entry | `whatsappButton`, `loadWhatsappStatuses` and `getMoreMenuItems` in `src/components/Businesses.vue`; `whatsappButtonState` in `src/utils/WhatsappSignup.js`; `TextChatWidget` with `hide-button` |
+| Strings, 12 locales | `components.whatsappCloud.*` and `components.businesses.whatsapp*`, `tryChat` |
 | Tests | `tests/unit/whatsappSignup.spec.js`, `tests/unit/whatsappCloudPage.spec.js`, `tests/unit/whatsappCloudLocales.spec.js` |
 
 ## When the channel exists
@@ -32,10 +32,19 @@ Availability is the server's configuration, not the dashboard's: test and produc
 the same dashboard code. The status route says `available: true` only on a StarChat that has the Meta settings, and
 `channelAvailable` accepts nothing but that literal `true`.
 
-- **Menu entry.** After the business list loads, `probeWhatsappCloud` asks the status route once, for the first
-  listed business, and the entry "WhatsApp number" is added to every card's "more actions" menu only when the answer
-  says `available: true`. A missing field (a StarChat without the channel, production included), any other value or
-  a failed request leaves the entry out, silently.
+- **Card button.** After the business list loads, `loadWhatsappStatuses` asks the status route for the first listed
+  business; only when it says `available: true` does it ask for the others. A missing field (a StarChat without the
+  channel, production included), any other value or a failed request draws no button, silently. Each card then shows
+  one button outside "More actions", decided by `whatsappButtonState` from the status: `connect` ("Connect WhatsApp
+  via Meta"), `locked` (no number and `planAllowed: false`: "Connect WhatsApp via Meta (from Starter)", disabled),
+  `connected` (the number with a green dot) and `blocked` (a held number whose plan fell below Starter: the number
+  with an amber dot and a tooltip that the assistant is paused). The plan rule is StarChat's (`planAllowed`, Starter
+  and above); the dashboard never reads the template.
+- **Chat test.** "Try the assistant in chat" is an entry of "More actions"; it toggles the card's `TextChatWidget`,
+  which is mounted with `hide-button` and exposes `toggleChat`.
+- **Plan notice.** A page whose status has a number and `planAllowed: false` shows a warning that the number stays
+  connected and messages are kept, but the assistant does not answer until the business is on Starter or above. A
+  signup refused with 403 `plan_required` gets its own message.
 - **Page.** Opened directly on a server that does not say `available: true`, or that says it without a usable
   `appId`, `configId` and `graphVersion`, the page shows a notice and nothing else: no Facebook script is requested
   and no button is drawn. A failed status request shows an error with a retry.
@@ -140,4 +149,5 @@ These are set in the Meta App Dashboard, by a person with access to the app; the
   works only for people with a role on the app (**App roles > Roles**).
 
 Each customer adds their own payment method to their WhatsApp Business account in Meta's WhatsApp Manager; the page
-says so before and after connecting, because MrCall cannot pay Meta on a customer's behalf.
+says so before and after connecting, because MrCall cannot pay Meta on a customer's behalf and, without a payment
+method, Meta does not deliver messages the business starts (after a call, for example).

@@ -245,6 +245,25 @@
                 :aria-controls="'more-menu-' + key"
                 :aria-haspopup="true"
             />
+            <!-- The official WhatsApp channel: its state is on the button, not in the menu -->
+            <span v-if="whatsappButton(business).kind !== 'hidden'"
+                  v-tooltip.top="whatsappButton(business).kind === 'blocked' ? $t('components.businesses.whatsappBlocked', { number: whatsappButton(business).phoneNumber }) : null">
+              <Button
+                  data-testid="whatsapp-card-button"
+                  :data-state="whatsappButton(business).kind"
+                  outlined
+                  icon="pi pi-whatsapp"
+                  :disabled="whatsappButton(business).kind === 'locked'"
+                  :label="whatsappButtonLabel(business)"
+                  @click="router.push(`/whatsapp-cloud?id=${business.businessId}`)"
+              >
+                <template v-if="['connected', 'blocked'].includes(whatsappButton(business).kind)" #default>
+                  <i class="pi pi-whatsapp" aria-hidden="true"></i>
+                  <span :class="['whatsapp-dot', whatsappButton(business).kind === 'connected' ? 'dot-on' : 'dot-paused']" aria-hidden="true"></span>
+                  <span>{{ whatsappButton(business).phoneNumber || $t('components.businesses.whatsappConnect') }}</span>
+                </template>
+              </Button>
+            </span>
             <Menu :ref="'moreMenu_' + key" :id="'more-menu-' + key" :model="getMoreMenuItems(key, business)" :popup="true" />
           </div>
 
@@ -257,7 +276,9 @@
             />
             <TextChatWidget
               v-if="user"
+              :ref="'textChat_' + key"
               :business-id="business.businessId"
+              hide-button
             />
           </div>
 
@@ -310,7 +331,7 @@ import { preferredVoiceEncoding } from '@/utils/VoiceEncoding'
 import { fetchCreditBalance, creditsToEuro, creditState } from '@/utils/CreditBalance'
 import { billingDataState, BILLING_SECTION } from '@/utils/BillingData'
 import WhatsappCloud from '@/utils/WhatsappCloud'
-import { channelAvailable } from '@/utils/WhatsappSignup'
+import { channelAvailable, whatsappButtonState } from '@/utils/WhatsappSignup'
 import TextChatWidget from "@/components/webcall/TextChatWidget.vue";
 import OwnerSelector from "@/components/reseller/OwnerSelector.vue";
 //import Plans from '@/components/Plans'
@@ -386,6 +407,8 @@ export default {
       enableSubscriptionButton: false,
       // whether StarChat offers the WhatsApp Cloud channel; null until asked, and false on any doubt
       whatsappCloudAvailable: null,
+      // StarChat's WhatsApp status of each listed business, by id; a business that failed to answer has none
+      whatsappStatuses: {},
       user: computed(() => store.state.user),
       authIsReady: computed(() => store.state.authIsReady),
       showProgressBar: false,
@@ -465,12 +488,11 @@ export default {
         icon: 'pi pi-whatsapp',
         command: () => this.router.push('/whatsappweb?businessId=' + business.businessId)
       })
-      // The official WhatsApp channel, only where StarChat says it exists (probeWhatsappCloud)
-      if (this.whatsappCloudAvailable) {
+      if (this.user) {
         items.push({
-          label: this.$t('components.whatsappCloud.menuLabel'),
-          icon: 'pi pi-whatsapp',
-          command: () => this.router.push(`/whatsapp-cloud?id=${business.businessId}`)
+          label: this.$t('components.businesses.tryChat'),
+          icon: 'pi pi-comments',
+          command: () => this.openTextChat(key)
         })
       }
       if (business.variables.OUTBOUND_CALLS_ENABLED === 'true') {
@@ -481,6 +503,17 @@ export default {
         })
       }
       return items
+    },
+    openTextChat(key) {
+      const ref = this.$refs['textChat_' + key]
+      const widget = Array.isArray(ref) ? ref[0] : ref
+      if (widget && widget.toggleChat) widget.toggleChat()
+    },
+    whatsappButton(business) {
+      return whatsappButtonState(this.whatsappStatuses[business.businessId])
+    },
+    whatsappButtonLabel(business) {
+      return this.$t(this.whatsappButton(business).kind === 'locked' ? 'components.businesses.whatsappLocked' : 'components.businesses.whatsappConnect')
     },
     getOwnerName(ownerUid) {
       if (!ownerUid || !this.managedOwners) return ''
@@ -815,7 +848,7 @@ export default {
         //console.debug("RESULT: ", response.data)
         //console.debug("RESULTMAP: ", map)
         this.businesses = map
-        if (response.data && response.data.length !== 0) this.probeWhatsappCloud(response.data[0].businessId)
+        if (response.data && response.data.length !== 0) this.loadWhatsappStatuses(response.data.map(item => item.businessId))
         this.showProgressBar = false
       }).catch((error) => {
         console.error(error)
@@ -828,14 +861,22 @@ export default {
      * `available: true` shows the menu entry. A StarChat without the channel answers without that field, and
      * production has no Meta configuration, so there the entry never appears; an error hides it too, silently.
      */
-    async probeWhatsappCloud(businessId) {
-      if (this.whatsappCloudAvailable !== null || !businessId) return
-      this.whatsappCloudAvailable = false
-      try {
-        this.whatsappCloudAvailable = channelAvailable(await WhatsappCloud.getStatus(this.user, businessId))
-      } catch {
-        this.whatsappCloudAvailable = false
+    async loadWhatsappStatuses(businessIds) {
+      // the first answer tells whether the server offers the channel at all; only then are the others asked
+      const [first, ...others] = businessIds.filter(Boolean)
+      if (!first) return
+      const statuses = { ...this.whatsappStatuses }
+      const ask = async (id) => {
+        try {
+          statuses[id] = await WhatsappCloud.getStatus(this.user, id)
+        } catch {
+          delete statuses[id]
+        }
       }
+      await ask(first)
+      this.whatsappCloudAvailable = channelAvailable(statuses[first])
+      if (this.whatsappCloudAvailable) await Promise.all(others.map(ask))
+      this.whatsappStatuses = statuses
     },
     async templateList() {
       this.showProgressBar = true;
@@ -1300,12 +1341,23 @@ a.service-number-value:hover {
 
 .actions-secondary-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 
   .p-button {
     flex: 1;
     margin: 0;
   }
+
+  .whatsapp-dot {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    flex: none;
+  }
+  .dot-on { background: #22c55e; }
+  .dot-paused { background: #f59e0b; }
 }
 
 .actions-test-row {

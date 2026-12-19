@@ -83,6 +83,10 @@
             <div class="flex align-items-center gap-2">
               <Tag :severity="stateSeverity" :value="$t('components.whatsappCloud.status.' + numberState)" data-testid="whatsapp-state"/>
             </div>
+            <Message v-if="planBlocked" severity="warn" :closable="false" data-testid="whatsapp-plan-notice">
+              <strong>{{ $t('components.whatsappCloud.planNotice.title') }}</strong>
+              <div>{{ $t('components.whatsappCloud.planNotice.text') }}</div>
+            </Message>
             <Message v-if="numberState !== 'connected'" severity="warn" :closable="false">
               {{ $t('components.whatsappCloud.status.' + numberState + 'Text') }}
             </Message>
@@ -251,7 +255,7 @@ import { useConfirm } from "primevue/useconfirm";
 import WhatsappCloud from "@/utils/WhatsappCloud";
 import {
   channelAvailable, signupSettings, loadFacebookSdk, launchEmbeddedSignup, signupRequest, signupFailure, signupMayHaveSucceeded, signupConfirmed,
-  sendFailure, historyTotal, isPin
+  sendFailure, historyTotal, isPin, planBlocksNumber
 } from "@/utils/WhatsappSignup";
 import { isSessionEnded } from "@/firebase/session";
 
@@ -307,6 +311,10 @@ export default {
     };
   },
   computed: {
+    /** A held number whose business is below the Starter plan: kept, but the assistant does not answer on it. */
+    planBlocked() {
+      return planBlocksNumber(this.status);
+    },
     user() {
       return this.$store.state.user;
     },

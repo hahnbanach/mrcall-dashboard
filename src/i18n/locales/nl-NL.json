@@ -358,7 +358,11 @@
           "taxId": "btw-nummer of fiscaal nummer",
           "channel": "SDI-code of PEC"
         }
-      }
+      },
+      "whatsappConnect": "WhatsApp koppelen via Meta",
+      "whatsappLocked": "WhatsApp koppelen via Meta (vanaf Starter)",
+      "whatsappBlocked": "WhatsApp {number}: gepauzeerd tot Starter",
+      "tryChat": "Probeer de assistent in de chat"
     },
     "contacts": {
       "title": "Contacten",
@@ -812,7 +816,7 @@
         "title": "Een WhatsApp-nummer koppelen",
         "subtitle": "Meta opent een venster waarin u inlogt met Facebook, uw WhatsApp Business-account kiest of aanmaakt en het telefoonnummer verifieert. MrCall ziet uw Facebook-wachtwoord nooit.",
         "paymentTitle": "Meta brengt WhatsApp-berichten bij u in rekening",
-        "payment": "MrCall kan Meta niet namens u betalen. Voeg uw eigen betaalmethode toe aan uw WhatsApp Business-account in de WhatsApp Manager van Meta: zonder betaalmethode bezorgt Meta de antwoorden van uw assistent niet meer zodra het gratis tegoed op is.",
+        "payment": "Voeg tijdens het koppelen een betaalmethode toe aan uw WhatsApp Business-account in de WhatsApp Manager van Meta: MrCall kan Meta niet voor u betalen en zonder betaalmethode levert Meta berichten die uw bedrijf start (bijvoorbeeld na een gesprek) en de antwoorden van uw assistent niet meer af zodra het gratis tegoed op is.",
         "button": "Koppelen met Facebook",
         "preparing": "Facebook-login wordt geladen…",
         "sdkBlocked": "De Facebook-login kon niet worden geladen. Zet contentblokkers voor deze pagina uit en probeer het opnieuw.",
@@ -848,7 +852,8 @@
         "notConfigured": "WhatsApp is op deze server niet ingesteld.",
         "network": "De server kon niet worden bereikt. Controleer uw verbinding en probeer het opnieuw.",
         "unknown": "De koppeling is mislukt (fout {status}). Probeer het opnieuw; schrijf de support als het blijft mislukken.",
-        "metaDetail": "Antwoord van Meta: {detail}"
+        "metaDetail": "Antwoord van Meta: {detail}",
+        "planRequired": "WhatsApp is beschikbaar vanaf het Starter-abonnement."
       },
       "pin": {
         "title": "Pincode voor verificatie in twee stappen",
@@ -924,6 +929,10 @@
           "failed": "Mislukt",
           "received": "Ontvangen"
         }
+      },
+      "planNotice": {
+        "title": "WhatsApp vereist het Starter-abonnement",
+        "text": "Uw nummer blijft gekoppeld en uw berichten blijven bewaard, maar uw assistent beantwoordt geen WhatsApp-berichten totdat u overstapt naar Starter of hoger."
       }
     },
     "analytics": {

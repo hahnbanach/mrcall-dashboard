@@ -358,7 +358,11 @@
           "taxId": "käibemaksukohustuslase number või maksukood",
           "channel": "SDI-kood või PEC"
         }
-      }
+      },
+      "whatsappConnect": "Ühenda WhatsApp Meta kaudu",
+      "whatsappLocked": "Ühenda WhatsApp Meta kaudu (alates Starterist)",
+      "whatsappBlocked": "WhatsApp {number}: peatatud kuni Starterini",
+      "tryChat": "Proovi assistenti vestluses"
     },
     "contacts": {
       "title": "Kontaktid",
@@ -812,7 +816,7 @@
         "title": "Ühendage WhatsAppi number",
         "subtitle": "Meta avab akna, kus logite sisse Facebookiga, valite või loote oma WhatsApp Businessi konto ja kinnitate telefoninumbri. MrCall ei näe kunagi teie Facebooki parooli.",
         "paymentTitle": "Meta esitab WhatsAppi sõnumite eest arve teile",
-        "payment": "MrCall ei saa teie eest Metale maksta. Lisage oma makseviis oma WhatsApp Businessi kontole Meta WhatsApp Manageris: ilma selleta lõpetab Meta teie assistendi vastuste edastamise, kui tasuta maht on ära kasutatud.",
+        "payment": "Lisage ühendamise ajal oma WhatsApp Businessi kontole Meta WhatsApp Manageris makseviis: MrCall ei saa Metale teie eest maksta ning ilma selleta Meta ei edasta sõnumeid, mille teie ettevõte algatab (näiteks pärast kõnet), ega assistendi vastuseid pärast tasuta limiidi ammendumist.",
         "button": "Ühenda Facebookiga",
         "preparing": "Facebooki sisselogimise laadimine…",
         "sdkBlocked": "Facebooki sisselogimist ei õnnestunud laadida. Lülitage sellel lehel sisublokeerijad välja ja proovige uuesti.",
@@ -848,7 +852,8 @@
         "notConfigured": "WhatsApp ei ole selles serveris seadistatud.",
         "network": "Serveriga ei saadud ühendust. Kontrollige oma ühendust ja proovige uuesti.",
         "unknown": "Ühendamine ebaõnnestus (viga {status}). Proovige uuesti; kui see kordub, kirjutage klienditoele.",
-        "metaDetail": "Meta vastus: {detail}"
+        "metaDetail": "Meta vastus: {detail}",
+        "planRequired": "WhatsApp on saadaval alates Starteri paketist."
       },
       "pin": {
         "title": "Kaheastmelise kinnitamise PIN-kood",
@@ -924,6 +929,10 @@
           "failed": "Ebaõnnestus",
           "received": "Vastu võetud"
         }
+      },
+      "planNotice": {
+        "title": "WhatsApp nõuab Starteri paketti",
+        "text": "Teie number jääb ühendatuks ja sõnumid säilivad, kuid assistent ei vasta WhatsAppi sõnumitele enne, kui lähete üle Starterile või kõrgemale paketile."
       }
     },
     "analytics": {
