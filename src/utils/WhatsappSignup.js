@@ -424,7 +424,7 @@ export function whatsappButtonState (status) {
   return { kind: planAllowed ? 'connect' : 'locked', phoneNumber: '' }
 }
 
-/** Whether a business that holds a number is on a plan that no longer lets the assistant answer on it. */
+/** Whether StarChat reports that the business is below the plan required for WhatsApp. */
 export function planBlocksNumber (status) {
   return Boolean(status) && typeof status === 'object' && status.planAllowed === false
 }

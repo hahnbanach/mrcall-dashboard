@@ -23,6 +23,12 @@
               @click="$router.push('/businesses')"/>
     </div>
 
+    <div v-else-if="view === 'locked'" class="whatsapp-cloud-panel insights-ui">
+      <Message severity="info" :closable="false">{{ $t('components.whatsappCloud.answer.planRequired') }}</Message>
+      <Button class="mt-3" :label="$t('components.whatsappCloud.backToBusinesses')" icon="pi pi-arrow-left" outlined
+              @click="$router.push('/businesses')"/>
+    </div>
+
     <!-- No number yet: Meta's Embedded Signup -->
     <div v-else-if="view === 'connect'" class="whatsapp-cloud-panel insights-ui" data-testid="whatsapp-connect">
       <Card class="mb-4">
@@ -334,6 +340,7 @@ export default {
       if (!this.status) return "loading";
       if (!this.available) return "unavailable";
       if (this.numberState) return "number";
+      if (this.planBlocked) return "locked";
       return this.settings ? "connect" : "unavailable";
     },
     showHistory() {

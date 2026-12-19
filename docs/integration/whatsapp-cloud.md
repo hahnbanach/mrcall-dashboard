@@ -43,8 +43,9 @@ the same dashboard code. The status route says `available: true` only on a StarC
 - **Chat test.** "Try the assistant in chat" is an entry of "More actions"; it toggles the card's `TextChatWidget`,
   which is mounted with `hide-button` and exposes `toggleChat`.
 - **Plan notice.** A page whose status has a number and `planAllowed: false` shows a warning that the number stays
-  connected and messages are kept, but the assistant does not answer until the business is on Starter or above. A
-  signup refused with 403 `plan_required` gets its own message.
+  connected and messages are kept, but the assistant does not answer until the business is on Starter or above. A direct
+  link for a business below Starter without a number shows the plan requirement and skips the Facebook SDK. The same
+  message appears when StarChat refuses a signup with 403 `plan_required`.
 - **Page.** Opened directly on a server that does not say `available: true`, or that says it without a usable
   `appId`, `configId` and `graphVersion`, the page shows a notice and nothing else: no Facebook script is requested
   and no button is drawn. A failed status request shows an error with a retry.
