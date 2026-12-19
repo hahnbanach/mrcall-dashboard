@@ -1,5 +1,5 @@
 ---
-doc_baseline_commit: 3c592682fd53912dbb930422bc079039025fc17c
+doc_baseline_commit: 4a15a14156473bea74404bdc0f276db0e761c183
 doc_baseline_date: 2026-12-19
 ---
 
@@ -39,10 +39,11 @@ credit decided on net alone, one readable amber for warning pills and `vue-i18n`
   `@intlify/unplugin-vue-i18n` removed ([brief](briefs/2026-11-09-dependency-audit.md),
   [plan](execution-plans/2026-11-09-dependency-audit.md)); the deploy's `npm ci` on Node 18 succeeds.
 
-TEST serves `v2.2.66-test` (`3c59268`). The
+TEST serves `v2.2.67-test` (`4a15a141`). The
 [WhatsApp integration](integration/whatsapp-cloud.md) describes the business-card
 action, the Essential signup restriction and the chat action under More actions.
-The Starter restriction depends on the StarChat status response. The
+The Starter restriction depends on the StarChat status response. Search and
+status responses for an earlier list page cannot overwrite its replacement. The
 [cross-repo delivery plan](https://github.com/hahnbanach/hb/blob/main/docs/execution-plans/2026-12-17-whatsapp-product-channel.md)
 tracks the backend deployment and live acceptance.
 

@@ -1,4 +1,13 @@
 
+## 2026-12-19 — Previous WhatsApp dashboard candidate
+
+TEST serves `v2.2.66-test` (`3c59268`). The
+[WhatsApp integration](integration/whatsapp-cloud.md) describes the business-card
+action, the Essential signup restriction and the chat action under More actions.
+The Starter restriction depends on the StarChat status response. The
+[cross-repo delivery plan](https://github.com/hahnbanach/hb/blob/main/docs/execution-plans/2026-12-17-whatsapp-product-channel.md)
+tracks the backend deployment and live acceptance.
+
 ## 2026-12-19 — Previous dashboard deployment status
 
 Production, beta and test serve `v2.2.60` (`948cd25`, test, beta and production 2026-12-15), with StarChat 9.34.132
