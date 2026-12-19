@@ -40,7 +40,8 @@ the same dashboard code. The status route says `available: true` only on a StarC
   `connected` (the number with a green dot) and `blocked` (a held number whose plan fell below Starter: the number
   with an amber dot and a tooltip that the assistant is paused). While disconnection is pending, the card
   keeps the number visible with an amber dot and the disconnection status. The button opens the status page.
-  The plan rule is StarChat's (`planAllowed`, Starter and above).
+  The plan rule is StarChat's (`planAllowed`, Starter and above). Status responses belong to the rendered business
+  list, so an earlier page or search returning late cannot change the current cards.
 - **Chat test.** "Try the assistant in chat" is an entry of "More actions"; it toggles the card's `TextChatWidget`,
   which is mounted with `hide-button` and exposes `toggleChat`.
 - **Plan notice.** A page whose status has a number and `planAllowed: false` shows a warning that the number stays

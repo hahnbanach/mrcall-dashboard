@@ -405,10 +405,9 @@ export default {
       router,
       customerRecord,
       enableSubscriptionButton: false,
-      // whether StarChat offers the WhatsApp Cloud channel; null until asked, and false on any doubt
-      whatsappCloudAvailable: null,
       // StarChat's WhatsApp status of each listed business, by id; a business that failed to answer has none
       whatsappStatuses: {},
+      businessListRequest: 0,
       user: computed(() => store.state.user),
       authIsReady: computed(() => store.state.authIsReady),
       showProgressBar: false,
@@ -805,6 +804,7 @@ export default {
       })
     },
     async fetchBusinessList() {
+      const requestId = ++this.businessListRequest
       const self = this ;
       self.showProgressBar = true;
       const headers = {
@@ -825,6 +825,7 @@ export default {
             headers: headers
           }
       ).then(response => {
+        if (requestId !== this.businessListRequest) return
         this.store.commit('setRole', response.headers["x-mrcall-role"] || 'owner')
         const map = new Map()
         if(response.data && response.data.length !== 0) {
@@ -837,13 +838,11 @@ export default {
             map.set(item[1].businessId, item[1])
           })
 
-          // Unsorted map
           response.data.forEach(async function (item) {
             await self.getBusinessSubscriptionInfo(item.businessId)
             self.fetchBusinessResources(item.businessId, item.subscriptionStatus, "CALLCREDIT")
             self.fetchBusinessResources(item.businessId, item.subscriptionStatus, "CALL")
             self.fetchBusinessResources(item.businessId, item.subscriptionStatus, "SMS")
-            map.set(item.businessId, item)
           })
         } else {
           self.showProgressBar = false
@@ -853,25 +852,23 @@ export default {
         }
         //console.debug("RESULT: ", response.data)
         //console.debug("RESULTMAP: ", map)
+        this.whatsappStatuses = {}
         this.businesses = map
-        if (response.data && response.data.length !== 0) this.loadWhatsappStatuses(response.data.map(item => item.businessId))
+        if (map.size) this.loadWhatsappStatuses(this.businesses)
         this.showProgressBar = false
       }).catch((error) => {
         console.error(error)
-        this.showProgressBar = false
+        if (requestId === this.businessListRequest) this.showProgressBar = false
       })
     },
     /**
-     * Asks StarChat once whether the WhatsApp Cloud channel exists on this server, through the status of one of the
-     * listed businesses: availability is the server's configuration, the same for every business. Only an explicit
-     * `available: true` shows the menu entry. A StarChat without the channel answers without that field, and
-     * production has no Meta configuration, so there the entry never appears; an error hides it too, silently.
+     * The first business's status says whether StarChat offers WhatsApp Cloud. Only that rendered business list
+     * can receive the results, since the user can change page or search before the requests finish.
      */
-    async loadWhatsappStatuses(businessIds) {
-      // the first answer tells whether the server offers the channel at all; only then are the others asked
-      const [first, ...others] = businessIds.filter(Boolean)
+    async loadWhatsappStatuses(businesses) {
+      const [first, ...others] = Array.from(businesses.keys()).filter(Boolean)
       if (!first) return
-      const statuses = { ...this.whatsappStatuses }
+      const statuses = {}
       const ask = async (id) => {
         try {
           statuses[id] = await WhatsappCloud.getStatus(this.user, id)
@@ -880,9 +877,9 @@ export default {
         }
       }
       await ask(first)
-      this.whatsappCloudAvailable = channelAvailable(statuses[first])
-      if (this.whatsappCloudAvailable) await Promise.all(others.map(ask))
-      this.whatsappStatuses = statuses
+      if (this.businesses !== businesses || !channelAvailable(statuses[first])) return
+      await Promise.all(others.map(ask))
+      if (this.businesses === businesses) this.whatsappStatuses = statuses
     },
     async templateList() {
       this.showProgressBar = true;

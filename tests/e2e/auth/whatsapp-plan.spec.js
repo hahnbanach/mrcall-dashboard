@@ -40,3 +40,65 @@ test('opens the status page for a WhatsApp number whose disconnection is pending
   await button.click()
   await expect(page.getByTestId('whatsapp-number')).toContainText('Meta did not confirm the disconnection')
 })
+
+test('keeps the current page’s WhatsApp status when the previous page answers late', async ({ authenticatedPage: page }) => {
+  const oldBusiness = { ...mockBusiness, totalHits: 11 }
+  const currentBusiness = { ...oldBusiness, businessId: 'essential-business', companyName: 'Essential business' }
+  await page.route('**/crm/business/search*', route => route.fulfill({
+    json: [route.request().postDataJSON().offset === 10 ? currentBusiness : oldBusiness],
+    headers: { 'x-mrcall-role': 'owner', 'access-control-expose-headers': 'x-mrcall-role' },
+  }))
+  let releaseOldStatus
+  const oldStatusGate = new Promise(resolve => { releaseOldStatus = resolve })
+  await page.route('**/whatsapp/cloud/status?*', async route => {
+    const businessId = new URL(route.request().url()).searchParams.get('businessId')
+    if (businessId === oldBusiness.businessId) await oldStatusGate
+    await route.fulfill({ json: { available: true, connected: false, planAllowed: businessId !== currentBusiness.businessId } })
+  })
+
+  const oldRequest = page.waitForRequest(request => request.url().includes(`/whatsapp/cloud/status?businessId=${oldBusiness.businessId}`))
+  await new BusinessesPage(page).goto()
+  await oldRequest
+  await page.getByRole('button', { name: 'Next Page' }).first().click()
+  const locked = page.getByRole('button', { name: 'Connect WhatsApp via Meta (from Starter)', exact: true })
+  await expect(locked).toBeDisabled()
+
+  const oldResponse = page.waitForResponse(response => response.url().includes(`/whatsapp/cloud/status?businessId=${oldBusiness.businessId}`))
+  releaseOldStatus()
+  await (await oldResponse).finished()
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))))
+  await expect(locked).toBeDisabled()
+})
+
+test('keeps the current search result when an older search answers late', async ({ authenticatedPage: page }) => {
+  let releaseOldSearch
+  const oldSearchGate = new Promise(resolve => { releaseOldSearch = resolve })
+  const earlier = request => request.url().endsWith('/crm/business/search') &&
+    request.postDataJSON().companyName === '%Earlier%'
+  await page.route('**/crm/business/search*', async route => {
+    const filter = route.request().postDataJSON().companyName
+    if (earlier(route.request())) await oldSearchGate
+    const companyName = filter === '%Earlier%' ? 'Earlier result' : filter === '%Latest%' ? 'Latest result' : 'Initial result'
+    await route.fulfill({
+      json: [{ ...mockBusiness, companyName, totalHits: 11 }],
+      headers: { 'x-mrcall-role': 'owner', 'access-control-expose-headers': 'x-mrcall-role' },
+    })
+  })
+
+  await new BusinessesPage(page).goto()
+  await expect(page.getByText('Initial result')).toBeVisible()
+  const input = page.locator('.toolbar-search-field input')
+  const oldRequest = page.waitForRequest(earlier)
+  await input.fill('Earlier')
+  await input.press('Enter')
+  await oldRequest
+  await input.fill('Latest')
+  await input.press('Enter')
+  await expect(page.getByText('Latest result')).toBeVisible()
+
+  const oldResponse = page.waitForResponse(response => earlier(response.request()))
+  releaseOldSearch()
+  await (await oldResponse).finished()
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))))
+  await expect(page.getByText('Latest result')).toBeVisible()
+})
