@@ -1,6 +1,6 @@
 ---
-doc_baseline_commit: 948cd258429f2e1b995c0bdb836ae71b5c39b916
-doc_baseline_date: 2026-12-15
+doc_baseline_commit: 3c592682fd53912dbb930422bc079039025fc17c
+doc_baseline_date: 2026-12-19
 ---
 
 # Active Context
@@ -11,7 +11,7 @@ Scope: Current dashboard operating state, unresolved verification limits, and im
 
 ## State now
 
-Production, beta and test serve `v2.2.60` (`948cd25`, test, beta and production 2026-12-15), with StarChat 9.34.132
+Production and beta serve `v2.2.60` (`948cd25`), with StarChat 9.34.132
 behind production since 2026-11-10 (from StarChat's session), which accepts corrections of a call's checks. `v2.2.60`
 aligns all 12 `src/i18n/locales/*.json` files with live website positioning
 ([brief](briefs/2026-12-15-align-pricing-and-copy.md), [plan](execution-plans/2026-12-15-align-pricing-and-copy.md)): plan credits
@@ -38,6 +38,13 @@ credit decided on net alone, one readable amber for warning pills and `vue-i18n`
 - the development tools: `vite` 6.4.6, `webpack` 5.112.2, `vitest` 4.1.12, `vite.config.js` and
   `@intlify/unplugin-vue-i18n` removed ([brief](briefs/2026-11-09-dependency-audit.md),
   [plan](execution-plans/2026-11-09-dependency-audit.md)); the deploy's `npm ci` on Node 18 succeeds.
+
+TEST serves `v2.2.66-test` (`3c59268`). The
+[WhatsApp integration](integration/whatsapp-cloud.md) describes the business-card
+action, the Essential signup restriction and the chat action under More actions.
+The Starter restriction depends on the StarChat status response. The
+[cross-repo delivery plan](https://github.com/hahnbanach/hb/blob/main/docs/execution-plans/2026-12-17-whatsapp-product-channel.md)
+tracks the backend deployment and live acceptance.
 
 GitHub's default branch, which Dependabot reads, is `v2.2`.
 

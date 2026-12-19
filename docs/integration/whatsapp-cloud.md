@@ -2,8 +2,8 @@
 
 <!-- doc-scope:start -->
 Scope: The dashboard page where a business connects a WhatsApp number through Meta's Embedded Signup, sees and
-disconnects it, sends a message and reads the message history: where the code lives, when the page and its menu
-entry exist, the Embedded Signup flow as the browser runs it, the StarChat routes and answers the page reads, and
+disconnects it, sends a message and reads the message history: where the code lives, when the page and its
+business-card action appear, the Embedded Signup flow in the browser, the StarChat routes and answers the page reads, and
 what the Meta app must be configured with.
 <!-- doc-scope:end -->
 
@@ -103,20 +103,23 @@ header, through the shared Axios instance.
 
 | Request | Use |
 |---|---|
-| `GET /status?businessId=` | `available`, `appId`, `configId`, `graphVersion`; `connected`, `connectionStatus`, `phoneNumberId`, `wabaId`, `phoneNumber`, `displayName`, `qualityRating` |
+| `GET /status?businessId=` | `available`, `appId`, `configId`, `graphVersion`, `planAllowed`, `connected`, `connectionStatus`, `phoneNumberId`, `wabaId`, `phoneNumber`, `displayName`, `qualityRating` |
 | `POST /signup` with `{businessId, code, wabaId, phoneNumberId, metaBusinessId?, existingPin?}` | completes the signup |
 | `DELETE /credentials?businessId=` | disconnects the number, after a confirmation |
 | `POST /send` with `{businessId, to, type, text}` or `{businessId, to, type: 'template', templateName, templateLanguage?}` | sends a message |
 | `GET /messages?businessId=&contact=&limit=&offset=` | `{messages: [...]}`; the table reads `direction`, `contactName`, `contactNumber`, `messageType`, `text`, `status`, `errorTitle`, `errorCode`, `createdAt` (epoch milliseconds) |
 
-The history route returns no total, so the table announces one more page whenever a page comes back full.
+Only `planAllowed: false` activates the Starter restriction. An older backend that omits the field
+continues to use the ordinary connection states. The history route returns no total, so the table
+announces one more page whenever a page comes back full.
 
 A refusal is read by its name, in the body's `code` (or `error`, as the send route spells it):
 
 | Answer to the signup | Page |
 |---|---|
 | 200 | re-reads the status and shows the number |
-| 403 | not allowed for this assistant |
+| 403 `plan_required` | shows the Starter requirement |
+| Other 403 | explains that the action is unavailable for this assistant |
 | 409 `phone_number_in_use`, `business_already_connected` | explains which; the customer starts over |
 | 422 `code_exchange_failed`, `number_not_in_account` | explains which; the customer starts over |
 | 422 `pin_required` | asks for the number's existing six-digit two-step PIN and posts the same body with `existingPin`; refused again, the dialog says the PIN was not accepted |

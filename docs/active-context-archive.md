@@ -1,3 +1,34 @@
+
+## 2026-12-19 — Previous dashboard deployment status
+
+Production, beta and test serve `v2.2.60` (`948cd25`, test, beta and production 2026-12-15), with StarChat 9.34.132
+behind production since 2026-11-10 (from StarChat's session), which accepts corrections of a call's checks. `v2.2.60`
+aligns all 12 `src/i18n/locales/*.json` files with live website positioning
+([brief](briefs/2026-12-15-align-pricing-and-copy.md), [plan](execution-plans/2026-12-15-align-pricing-and-copy.md)): plan credits
+`2,500 / 5,500 / 17,000` (`~100 / ~220 / ~680 min`, `~50 / ~110 / ~340` calls), Essential chat setup with Before / After
+preview and browser test, localized `(on request)` / `(su richiesta)` qualifiers on external call transfer (Starter) and
+external CRM/website read/write + 2h consulting (Professional), `Up to 50 / 50–150 / 150+` call-volume options, two-step
+trial signup wording (`free browser test without card + 7-day phone trial when choosing a plan`), and zero `MrCall Desktop`
+mentions on plan cards or `mrcallCredits.tooltip`. Beyond the
+classification feedback, the analytics UX rework, the `redirected` outcome, the dashboard load work, the billing data
+chip and the call id (each with its brief and plan routed in [the index](README.md)), the `v2.2` line holds the card's
+credit decided on net alone, one readable amber for warning pills and `vue-i18n` 11.4.14, and from `v2.2.56` to
+`v2.2.59`:
+- the runtime dependencies: `axios` 1.21.0 pinned, `google-auth-library` and `node-fetch` removed; the published vendor
+  chunk of all three environments carries `axios` 1.21.0;
+- a call's checks `caller_repeated` and `caller_unsatisfied` corrected from the call view as chips, the assistant's
+  words for `caller_repeated` and the call's subject when the details carry them
+  ([brief](briefs/2026-11-09-caller-checks-correction.md), [plan](execution-plans/2026-11-09-caller-checks-correction.md)).
+  On test, StarChat's API applied a check's correction with the call's state and undid it (the recordings, before the
+  release); in the browser, a real call drew both check chips, one corrected. Feedback #25 to #29 on test, from an admin
+  account on `v2.2.57-test`, are corrections and confirmations made from the chips; an undo from the dashboard on a
+  real call was not observed;
+- a call link without its business (`?conversation=<id>`) takes the business from the call. Checked live on test by
+  StarChat's session: the address gained `id=`, both check chips drawn;
+- the development tools: `vite` 6.4.6, `webpack` 5.112.2, `vitest` 4.1.12, `vite.config.js` and
+  `@intlify/unplugin-vue-i18n` removed ([brief](briefs/2026-11-09-dependency-audit.md),
+  [plan](execution-plans/2026-11-09-dependency-audit.md)); the deploy's `npm ci` on Node 18 succeeds.
+
 ## 2026-11-09 — After the v2.2.55 releases, before the caller checks and the dependency audit
 
 ### State now
