@@ -261,7 +261,7 @@ import { useConfirm } from "primevue/useconfirm";
 import WhatsappCloud from "@/utils/WhatsappCloud";
 import {
   channelAvailable, signupSettings, loadFacebookSdk, launchEmbeddedSignup, signupRequest, signupFailure, signupMayHaveSucceeded, signupConfirmed,
-  sendFailure, historyTotal, isPin, planBlocksNumber
+  sendFailure, historyTotal, isPin, planBlocksNumber, whatsappNumberState
 } from "@/utils/WhatsappSignup";
 import { isSessionEnded } from "@/firebase/session";
 
@@ -279,9 +279,6 @@ import { isSessionEnded } from "@/firebase/session";
  * it, and a paragraph is body text.
  */
 const QUALITY_SEVERITY = { GREEN: "success", YELLOW: "warn", RED: "danger" };
-// The states in which a number is held for the business without serving; `pending` is an unfinished signup and
-// belongs to the connect view, which completes it.
-const HELD_STATES = ["restricted", "disconnecting"];
 const KNOWN_STATUSES = ["sent", "delivered", "read", "failed", "received"];
 
 export default {
@@ -331,9 +328,7 @@ export default {
       return signupSettings(this.status);
     },
     numberState() {
-      if (!this.status) return "";
-      if (this.status.connected === true) return "connected";
-      return HELD_STATES.includes(this.status.connectionStatus) ? this.status.connectionStatus : "";
+      return whatsappNumberState(this.status);
     },
     view() {
       if (this.loadFailed) return "failed";

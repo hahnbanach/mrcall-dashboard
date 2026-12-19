@@ -247,7 +247,7 @@
             />
             <!-- The official WhatsApp channel: its state is on the button, not in the menu -->
             <span v-if="whatsappButton(business).kind !== 'hidden'"
-                  v-tooltip.top="whatsappButton(business).kind === 'blocked' ? $t('components.businesses.whatsappBlocked', { number: whatsappButton(business).phoneNumber }) : null">
+                  v-tooltip.top="whatsappButtonTooltip(business)">
               <Button
                   data-testid="whatsapp-card-button"
                   :data-state="whatsappButton(business).kind"
@@ -257,7 +257,7 @@
                   :label="whatsappButtonLabel(business)"
                   @click="router.push(`/whatsapp-cloud?id=${business.businessId}`)"
               >
-                <template v-if="['connected', 'blocked'].includes(whatsappButton(business).kind)" #default>
+                <template v-if="['connected', 'blocked', 'held'].includes(whatsappButton(business).kind)" #default>
                   <i class="pi pi-whatsapp" aria-hidden="true"></i>
                   <span :class="['whatsapp-dot', whatsappButton(business).kind === 'connected' ? 'dot-on' : 'dot-paused']" aria-hidden="true"></span>
                   <span>{{ whatsappButton(business).phoneNumber || $t('components.businesses.whatsappConnect') }}</span>
@@ -511,6 +511,12 @@ export default {
     },
     whatsappButton(business) {
       return whatsappButtonState(this.whatsappStatuses[business.businessId])
+    },
+    whatsappButtonTooltip(business) {
+      const { kind, phoneNumber, numberState } = this.whatsappButton(business)
+      if (kind === 'blocked') return this.$t('components.businesses.whatsappBlocked', { number: phoneNumber })
+      if (kind === 'held') return this.$t(`components.whatsappCloud.status.${numberState}Text`)
+      return null
     },
     whatsappButtonLabel(business) {
       return this.$t(this.whatsappButton(business).kind === 'locked' ? 'components.businesses.whatsappLocked' : 'components.businesses.whatsappConnect')

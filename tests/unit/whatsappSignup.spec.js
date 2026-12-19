@@ -485,6 +485,13 @@ describe('the business card WhatsApp button state', () => {
     expect(whatsappButtonState({ ...offered, connected: true, planAllowed: false, phoneNumber: '+39 1' }))
       .toEqual({ kind: 'blocked', phoneNumber: '+39 1' })
   })
+  it('keeps a number whose disconnection is pending accessible on any plan', () => {
+    const status = { ...offered, connected: false, connectionStatus: 'disconnecting', phoneNumber: '+39 1' }
+    expect(whatsappButtonState({ ...status, planAllowed: true }))
+      .toEqual({ kind: 'held', phoneNumber: '+39 1', numberState: 'disconnecting' })
+    expect(whatsappButtonState({ ...status, planAllowed: false }))
+      .toEqual({ kind: 'held', phoneNumber: '+39 1', numberState: 'disconnecting' })
+  })
   it('flags a number whose plan is below Starter, and only on an explicit false', () => {
     expect(planBlocksNumber({ planAllowed: false })).toBe(true)
     for (const status of [{ planAllowed: true }, {}, null]) expect(planBlocksNumber(status)).toBe(false)

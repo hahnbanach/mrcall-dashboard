@@ -38,8 +38,9 @@ the same dashboard code. The status route says `available: true` only on a StarC
   one button outside "More actions", decided by `whatsappButtonState` from the status: `connect` ("Connect WhatsApp
   via Meta"), `locked` (no number and `planAllowed: false`: "Connect WhatsApp via Meta (from Starter)", disabled),
   `connected` (the number with a green dot) and `blocked` (a held number whose plan fell below Starter: the number
-  with an amber dot and a tooltip that the assistant is paused). The plan rule is StarChat's (`planAllowed`, Starter
-  and above); the dashboard never reads the template.
+  with an amber dot and a tooltip that the assistant is paused). While disconnection is pending, the card
+  keeps the number visible with an amber dot and the disconnection status. The button opens the status page.
+  The plan rule is StarChat's (`planAllowed`, Starter and above).
 - **Chat test.** "Try the assistant in chat" is an entry of "More actions"; it toggles the card's `TextChatWidget`,
   which is mounted with `hide-button` and exposes `toggleChat`.
 - **Plan notice.** A page whose status has a number and `planAllowed: false` shows a warning that the number stays

@@ -408,20 +408,31 @@ export function loadFacebookSdk ({ appId, graphVersion }, { win = window, doc = 
   return sdkLoad
 }
 
+/** The current usable or held number. Pending signup remains part of the signup flow. */
+export function whatsappNumberState (status) {
+  if (status?.connected === true) return 'connected'
+  const state = status?.connectionStatus
+  return state === 'restricted' || state === 'disconnecting' ? state : ''
+}
+
 /**
  * What the business card's WhatsApp button shows, from StarChat's status of the business. The plan rule is the
  * server's (`planAllowed`: Starter and above), never guessed from the template here.
  *   - `hidden`: the server does not offer the channel, or its answer is unreadable;
  *   - `connected`: a number serves the business and its plan allows it;
- *   - `blocked`: a number is held but the plan is below Starter: the assistant is paused, the number is kept;
+ *   - `held`: StarChat holds the number while disconnection is in progress;
+ *   - `blocked`: a connected number's plan is below Starter: the assistant is paused, the number is kept;
  *   - `locked`: no number and the plan is below Starter: the entry is shown and cannot be selected;
  *   - `connect`: no number, the plan allows it.
  */
 export function whatsappButtonState (status) {
   if (!channelAvailable(status)) return { kind: 'hidden', phoneNumber: '' }
   const planAllowed = status.planAllowed !== false
-  if (status.connected === true) return { kind: planAllowed ? 'connected' : 'blocked', phoneNumber: text(status.phoneNumber) }
-  return { kind: planAllowed ? 'connect' : 'locked', phoneNumber: '' }
+  const numberState = whatsappNumberState(status)
+  if (!numberState) return { kind: planAllowed ? 'connect' : 'locked', phoneNumber: '' }
+  const phoneNumber = text(status.phoneNumber)
+  if (numberState !== 'connected') return { kind: 'held', phoneNumber, numberState }
+  return { kind: planAllowed ? 'connected' : 'blocked', phoneNumber }
 }
 
 /** Whether StarChat reports that the business is below the plan required for WhatsApp. */
