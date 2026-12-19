@@ -111,7 +111,7 @@ A refusal is read by its name, in the body's `code` (or `error`, as the send rou
 | 422 `pin_required` | asks for the number's existing six-digit two-step PIN and posts the same body with `existingPin`; refused again, the dialog says the PIN was not accepted |
 | 502 `subscribe_failed`, `register_failed`, `meta_unavailable` | explains which and offers to post the same body again, which the server resumes from the row it kept |
 | 503 `not_configured` | the channel is not configured |
-| no answer | offers to post the same body again |
+| no answer, or any 5xx | asks the status route first, because the signup may have finished after the answer was lost: if it reports connected with the same `phoneNumberId`, the page shows success; otherwise it offers to post the same body again |
 
 The body is kept in memory until the server accepts it or refuses it for good; a reload loses it and the customer
 starts again from Meta's window. `metaError` and `metaCode`, when the answer carries them, are shown under the
